@@ -1,20 +1,20 @@
-# HƯỚNG DẪN XÂY DỰNG THƯ KÝ CÁ NHÂN DINO TOÀN TẬP (v2.3)
-**Kiến trúc 3 tầng chuẩn Senior (SRP + Lazy Loading) · Bộ icon SVG màu hiện đại · Chế độ Sáng/Tối chuẩn WCAG · Quét nhiều ảnh hóa đơn AI \$0 · Cài App iPhone/Android & Windows**
+# HƯỚNG DẪN XÂY DỰNG TRỢ LÝ CÁ NHÂN DINOKY TOÀN TẬP (v2.4)
+**Kiến trúc 3 tầng chuẩn Senior (SRP + Lazy Loading) · Đa sổ thu chi cá nhân & gia đình · Icon SVG màu · Dark Mode WCAG · Quét nhiều ảnh hóa đơn AI \$0 · Cài App iPhone/Android & Windows**
 
 ---
 
-## 1. Giới thiệu & Những tính năng mới nhất trên Dino v2.3
+## 1. Giới thiệu & Những tính năng mới nhất trên Dinoky v2.4
 
-**Dino - Thư ký cá nhân** là ứng dụng web tối giản, siêu nhẹ (HTML/CSS/JavaScript thuần + Vite Code Splitting, **\$0 chi phí máy chủ**) tích hợp trọn bộ 4 mảng cuộc sống & công việc:
+**Dinoky** là ứng dụng web trợ lý cá nhân tối giản, siêu nhẹ (HTML/CSS/JavaScript thuần + Vite Code Splitting, **\$0 chi phí máy chủ**) tích hợp trọn bộ 4 mảng cuộc sống & công việc:
 - **Hôm nay:** Nhập việc bằng gõ chữ hoặc giọng nói tiếng Việt (Rule-based NLP tiếng Việt chạy tức thì, ngoại tuyến), **Việc làm trước (*Eat the Frog*) có ô gõ tìm việc hôm nay/trong tuần + thêm nhanh làm việc ưu tiên `P1`**, Thói quen hằng ngày (*Habit Tracker*), Ma trận ưu tiên Eisenhower 4 ô (có **ô tìm kiếm nhanh không dấu**), Kế hoạch tuần kéo-thả tối giản, **Nhân bản / Lặp lại nhiệm vụ (`📋 Nhân bản` 1 chạm, lặp cố định theo thứ & số tuần, chọn nhiều ngày tự do)** + **`📋 Chép tuần`** sang 1–4 tuần tới, và Lịch tháng có Âm lịch Việt Nam.
 - **Bài đăng:** **Khung nhập nhanh bằng giọng nói tiếng Việt / gõ tự nhiên** (tự nhận Kênh, Ngày giờ, Trạng thái, Link & Ghi chú) + quản lý lịch đăng bài đa kênh mạng xã hội (tự thêm/sửa/xóa kênh).
-- **Thu chi gia đình:**
-  - Bộ chọn kỳ chuyên nghiệp kiểu Windows 11 (**Tháng / Quý / Năm**), ô tìm kiếm có nút `✕` xóa nhanh.
+- **Thu chi Đa sổ (Cá nhân + nhiều Sổ chung):**
+  - **Tách kho dữ liệu độc lập:** Dùng song song **Sổ cá nhân** (riêng tư tuyệt đối) và **1 hoặc nhiều Sổ chung** (gia đình, nhóm du lịch, lớp học...), chuyển sổ 1 chạm và gắn **`★ Mặc định`** cho sổ hay dùng nhất.
+  - Bộ chọn kỳ chuyên nghiệp kiểu Windows 11 (**Tháng / Quý / Năm**), ô tìm kiếm có nút `✕` xóa nhanh, **icon SVG thành viên không khung nền** (tự ẩn khi lọc riêng 1 người).
   - Quản lý Quỹ & Hạng mục chi tiêu với **thanh trạng thái màu mỏng** dưới 3 cột số (xanh < 80%, vàng 80–99%, đỏ ≥ 100%) và định dạng số tiền phân tách nhóm 3 chữ số.
-  - **Quét nhiều ảnh hóa đơn cùng lúc bằng AI** (Firebase AI Logic `gemini-3.5-flash-lite` miễn phí **\$0**), tự chống trùng 2 lớp và **tự học thông minh** từ các lần bạn sửa tên cửa hàng/người bán.
-  - **Sổ thu chi dùng chung vợ & chồng** qua mã bí mật kèm **icon SVG thành viên không khung nền** (tự ẩn khi lọc riêng 1 người, có sẵn bộ icon mở rộng cho nhóm/gia đình) — giữ riêng tư tuyệt đối cho Công việc, Thói quen và Bài đăng.
+  - **Quét nhiều ảnh hóa đơn cùng lúc bằng AI** (Firebase AI Logic `gemini-3.5-flash-lite` miễn phí **\$0**), chống trùng 2 lớp, **tự học thông minh**, và cho phép **chọn sổ đích riêng cho từng hóa đơn** ngay khi quét / thêm / sửa (tự chuyển sổ nguyên tử không trùng).
 - **Tổng kết:** **Bảng điều khiển (Dashboard) 4 mảng** (% Hoàn thành công việc tuần · Chuỗi ngày Thói quen · Thu/Chi tháng · Số bài đã đăng).
-- **Đồng bộ & Tiện ích:** Bộ **icon SVG màu (Duotone)** đồng nhất trên mọi thiết bị, **Chế độ Tối chuẩn tương phản WCAG** (không lóa), Firebase Auth + Firestore CRDT LWW tức thì (chống trùng, vượt tường lửa/Antivirus qua LongPolling), đồng bộ 2 chiều Google Calendar & Google Tasks, nút **Đồng bộ tất cả** 1 chạm, Thông báo nhắc nhở, Ghim nổi mini (PiP) và Cài thành App trên iPhone, Android, Windows.
+- **Đồng bộ & Tiện ích:** Bộ **icon SVG màu (Duotone)** đồng nhất trên mọi thiết bị, **Chế độ Tối chuẩn tương phản WCAG** (không lóa), Firebase Auth + Firestore CRDT LWW tức thì (chống trùng, vượt tường lửa/Antivirus qua LongPolling), đồng bộ 2 chiều Google Calendar & Google Tasks, nút **Đồng bộ tất cả** 1 chạm, Thông báo nhắc nhở, Ghim nổi mini (PiP), ảnh chia sẻ Zalo/iMessage cân đối (`og-dino.png`) và Cài thành App trên iPhone, Android, Windows.
 
 ### So sánh 4 cách tạo & chạy Dino
 
@@ -27,17 +27,21 @@
 
 ---
 
-## 2. Cấu trúc bộ mã nguồn v2.3 & Skill quy định kỹ thuật
+## 2. Lấy mã nguồn Dinoky v2.4 từ GitHub & Cấu trúc chuẩn Senior
 
-Trong gói **`Dino-Thu-ky-Full-Kit-v2.3.zip`** bạn có đầy đủ:
-1. Thư mục **`Dino-Thu-ky-Template-v2/`**: Mã nguồn sạch (0 thông tin cá nhân, 0 khóa Firebase riêng) tổ chức chuẩn 3 tầng SRP:
-   - `src/shared/`: Tiện ích trung lập (`storage.js`, `date-vn.js`, `text-vn.js`, `dom.js`, `hash.js`, `ui-icons.js` — bộ icon SVG màu Duotone, `member-icons.js` — thư viện icon SVG thành viên).
+### Lấy mã nguồn ngay trong 10 giây
+- Truy cập kho GitHub chính thức: **https://github.com/huonghtd/dinoky**
+  - **Không cần tài khoản GitHub:** Bấm nút xanh **`<> Code` → `Download ZIP`** rồi giải nén.
+  - **Có tài khoản GitHub:** Bấm **`Fork`** (hoặc chạy `git clone https://github.com/huonghtd/dinoky.git`).
+
+### Trong bộ mã nguồn (và gói `Dinoky-Full-Kit-v2.4.zip`) có đầy đủ:
+1. Mã nguồn sạch (0 thông tin cá nhân, 0 khóa Firebase riêng) tổ chức chuẩn 3 tầng SRP:
+   - `src/shared/`: Tiện ích trung lập (`storage.js` hỗ trợ Đa sổ thu chi, `date-vn.js`, `text-vn.js`, `dom.js`, `hash.js`, `ui-icons.js`, `member-icons.js`).
    - `src/services/`: Hạ tầng ngoài không chứa DOM (`firebase-app.js`, `firebase-auth.js`, `firebase-sync.js`, `google-calendar.js`, `receipt-ai.js`, `notifications.js`).
-   - `src/features/`: Từng mảng nghiệp vụ độc lập, nạp động theo tab (`tasks/` gồm `task-board.js`, `frog-picker.js`, `task-duplicate.js`...; `habits/`; `social/`; `finance/`; `report/`; `shell/`).
-   - `docs/srs/`: 6 tài liệu đặc tả nghiệp vụ sống (Living SRS) đánh dấu sẵn `[CRITICAL RULE]`.
+   - `src/features/`: Từng mảng nghiệp vụ độc lập, nạp động theo tab (`tasks/`, `habits/`, `social/`, `finance/`, `report/`, `shell/`).
+   - `docs/`: Tài liệu hướng dẫn PDF, Bộ Prompt và 6 file đặc tả nghiệp vụ sống (`docs/srs/`) đánh dấu sẵn `[CRITICAL RULE]`.
    - `desktop-float/`: Chứa `dino-bubble.ps1` và `dino-transparent.png` tạo chú Dino nổi trên Windows.
-2. Thư mục **`dino-engineering-standards/SKILL.md`**: **Bộ quy tắc kỹ thuật chuẩn Senior** để học viên gắn vào Antigravity/Claude/Codex — giúp AI luôn giữ đúng kiến trúc SRP, không import chéo, không tạo vòng lặp đồng bộ gây treo trình duyệt, không làm mất dữ liệu khi mở rộng tính năng về sau.
-3. File **`BO-PROMPT-DA-NEN-TANG.md`**: Bộ prompt copy-dán sẵn cho **Antigravity**, **Codex**, **Claude**, **Google AI Studio**.
+2. Thư mục **`skills/dino-engineering-standards/SKILL.md`**: **Bộ quy tắc kỹ thuật chuẩn Senior** để gắn vào Antigravity/Claude/Codex — giúp AI luôn giữ đúng kiến trúc SRP, không import chéo, không tạo vòng lặp đồng bộ gây treo trình duyệt, không làm mất dữ liệu khi mở rộng tính năng về sau.
 
 ---
 
@@ -144,10 +148,10 @@ Sau ~20 giây, ứng dụng của bạn đã hoạt động tại `https://<proj
 
 ---
 
-## 7. Dùng chung Sổ thu chi gia đình (Vợ & Chồng)
-1. Máy thứ 1 (VD: Vợ): Bấm **Đăng nhập Google** → mục **Sổ thu chi gia đình** → chọn vai trò **Mẹ chi** → bấm **Tạo mã bí mật** → bấm **Lưu & Kết nối sổ chung** → bấm **📋 Chép link mời** gửi cho chồng.
-2. Máy thứ 2 (VD: Chồng): Mở link mời → chọn vai trò **Ba chi** → bấm **Đăng nhập Google** bằng tài khoản Google riêng của chồng.
-3. Hai vợ chồng nhập thu chi real-time chung 1 bảng (bấm nút **`🔄`** nếu muốn ép đồng bộ tức thì mọi mảng), trong khi **Công việc, Thói quen và Bài đăng** luôn riêng tư tuyệt đối cho từng tài khoản.
+## 7. Dùng Đa sổ thu chi (Sổ cá nhân + nhiều Sổ chung Gia đình / Nhóm)
+1. **Tạo & mời vào sổ chung:** Bấm tên tài khoản góc trên phải → mục **Sổ thu chi dùng chung** → đặt tên gợi nhớ (VD: *Gia đình*) → bấm **Tạo mã mới** → bấm **Kết nối sổ này** → bấm **Chép link mời** gửi cho chồng/vợ hoặc thành viên nhóm.
+2. **Người được mời tham gia:** Mở đúng link mời (`?family=GD-...`) → bấm **Đăng nhập Google** → chọn vai trò (`Ba chi` / `Mẹ chi`) → thấy dòng xanh **`● Đã kết nối sổ chung`** là tự đồng bộ tức thì.
+3. **Chuyển sổ & chọn sổ khi quét/nhập:** Ngay đầu tab **Thu chi**, bấm tên sổ (`Sổ chung ▾` / `Sổ cá nhân ▾`) để chuyển sổ đang xem hoặc gắn **`★`** chọn sổ mặc định. Khi **Quét nhiều ảnh hóa đơn**, **Thêm mới** hoặc **Sửa**, bạn đều có thể chọn/đổi sổ lưu cho từng khoản mà không bao giờ trộn nhầm giữa sổ cá nhân và sổ chung.
 
 ---
 

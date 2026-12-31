@@ -1,5 +1,5 @@
-# BỘ PROMPT XÂY DỰNG & TÙY BIẾN THƯ KÝ CÁ NHÂN DINO (v2.3)
-*(Dùng được trên Antigravity · OpenAI Codex Site · Claude Artifact / Claude Code · Google AI Studio)*
+# BỘ PROMPT XÂY DỰNG & TÙY BIẾN TRỢ LÝ DINOKY (v2.4)
+*(Dùng kèm mã nguồn mở tại https://github.com/huonghtd/dinoky · Antigravity · Codex · Claude · Google AI Studio)*
 
 ---
 
@@ -25,11 +25,11 @@ Kiến trúc kỹ thuật bắt buộc (chuẩn Senior SRP):
 2. Bài đăng:
    - Khung nhập nhanh bằng giọng nói tiếng Việt / gõ tự nhiên tự nhận Kênh, Ngày giờ, Trạng thái, Link & Ghi chú.
    - Quản lý lịch đăng bài đa kênh (mặc định Facebook cá nhân, Fanpage, YouTube; cho phép tự thêm/sửa/xóa kênh).
-3. Thu chi gia đình:
-   - Bộ chọn kỳ kiểu Windows 11 (Tháng / Quý / Năm).
-   - Quỹ & Hạng mục chi tiêu có thanh tiến độ % cảnh báo (xanh <80%, vàng 80–99%, đỏ ≥100%), ô tiền phân tách nhóm 3 chữ số.
-   - Quét nhiều ảnh hóa đơn cùng lúc bằng Firebase AI Logic (`firebase-ai.js` v11.10.0, `GoogleAIBackend`, model `gemini-3.5-flash-lite`, gói Spark $0, không truyền `thinkingConfig`), chống trùng 2 lớp và tự học quy tắc phân loại từ các lần người dùng sửa.
-   - Hỗ trợ dán tin nhắn ngân hàng/MoMo/CSV, nhập/xuất CSV, phân biệt người chi (Mẹ chi / Ba chi).
+3. Thu chi Đa sổ (Sổ cá nhân + nhiều Sổ chung):
+   - Tách kho dữ liệu độc lập theo từng sổ (`dino.finance.personal.v1` ↔ `users/{uid}/dino/state.finance` và `dino.finance.book.<ID>.v1` ↔ `shared_finance/<ID>`), có bộ chọn sổ + gắn `★ Mặc định` ngay đầu tab Thu chi.
+   - Bộ chọn kỳ kiểu Windows 11 (Tháng / Quý / Năm), ô tìm kiếm có nút ✕ xóa nhanh, thanh trạng thái màu mỏng dưới 3 cột số, ô tiền phân tách nhóm 3 chữ số.
+   - Quét nhiều ảnh hóa đơn cùng lúc bằng Firebase AI Logic (`firebase-ai.js` v11.10.0, `GoogleAIBackend`, model `gemini-3.5-flash-lite`, gói Spark $0, không truyền `thinkingConfig`), chống trùng 2 lớp, tự học quy tắc phân loại, cho chọn sổ đích cho cả lô hoặc từng hóa đơn và chuyển sổ nguyên tử khi Sửa (tombstone `deletedIds`).
+   - Hỗ trợ dán tin nhắn ngân hàng/MoMo/CSV, nhập/xuất CSV, icon SVG thành viên tự ẩn khi lọc riêng 1 người.
 4. Tổng kết: Bảng điều khiển 4 mảng (% Công việc tuần · 🔥 Chuỗi ngày Thói quen · Thu/Chi tháng · Bài đăng tháng).
 
 Đồng bộ & Tiện ích:
@@ -44,18 +44,18 @@ Lời chào: "Chào [TÊN CỦA BẠN]!".
 
 ---
 
-## PHẦN B — PROMPT DÙNG KÈM BỘ TEMPLATE MẪU v2.3 (NHANH NHẤT, GIỮ NGUYÊN 100% GIAO DIỆN & KIẾN TRÚC)
+## PHẦN B — PROMPT DÙNG KÈM MÃ NGUỒN DINOKY v2.4 (NHANH NHẤT — TẢI TỪ `github.com/huonghtd/dinoky`)
 
 ### 1. Dùng trên **Antigravity** *(Khuyên dùng để host miễn phí Firebase Hosting + cài App Windows/iPhone)*
-*Mở thư mục `Dino-Thu-ky-Template-v2` trong Antigravity rồi dán:*
+*Tải/clone kho `https://github.com/huonghtd/dinoky` và mở trong Antigravity rồi dán:*
 
 ```text
-Đây là bộ mã nguồn mẫu "Dino - Thư ký cá nhân" (v2.3, kiến trúc 3 tầng SRP, icon SVG màu, Chế độ Sáng/Tối chuẩn WCAG). Hãy đọc `skills/dino-engineering-standards/SKILL.md` và tuân thủ mọi quy tắc trong đó, sau đó giúp tôi cá nhân hóa và đưa lên mạng chạy thật:
-1. Đổi tên ứng dụng thành "Dino - Thư ký của [TÊN CỦA BẠN]" và lời chào thành "Chào [TÊN CỦA BẠN]!".
+Đây là bộ mã nguồn mẫu "Dinoky" (v2.4, kiến trúc 3 tầng SRP, Đa sổ thu chi, icon SVG màu, Chế độ Sáng/Tối chuẩn WCAG). Hãy đọc `skills/dino-engineering-standards/SKILL.md` và tuân thủ mọi quy tắc trong đó, sau đó giúp tôi cá nhân hóa và đưa lên mạng chạy thật:
+1. Đổi tên ứng dụng thành "Dinoky - [TÊN CỦA BẠN]" (hoặc giữ "Dinoky") và lời chào thành "Chào [TÊN CỦA BẠN]!".
 2. Gắn cấu hình firebaseConfig của tôi (bên dưới) vào `DEFAULT_FIREBASE_CONFIG` trong `src/services/firebase-app.js` (giữ nguyên `authDomain` dạng `*.firebaseapp.com`).
 3. Cập nhật `.firebaserc` sang Project ID Firebase của tôi: `[PROJECT_ID_CUA_BAN]`.
 4. Kiểm tra build (`npm run build`) xác nhận các chunk lazy-load tách sạch lỗi, rồi deploy lên Firebase Hosting (`firebase deploy --only hosting`).
-5. Cập nhật đường link trong `desktop-float/dino-bubble.ps1` sang đúng link `.web.app` của tôi để chạy biểu tượng Dino nổi trên Windows.
+5. Cập nhật đường link trong `desktop-float/dino-bubble.ps1` sang đúng link `.web.app` của tôi để chạy biểu tượng Dinoky nổi trên Windows.
 
 firebaseConfig của tôi:
 [DÁN KHỐI firebaseConfig TỪ FIREBASE CONSOLE VÀO ĐÂY]

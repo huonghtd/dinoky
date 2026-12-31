@@ -1,4 +1,4 @@
-# 🦖 Dino — Thư ký cá nhân & Sổ thu chi gia đình (v2.3)
+# 🦖 Dinoky — Trợ lý cá nhân & Đa sổ thu chi gia đình (v2.4)
 
 <p align="center">
   <img src="./public/og-dino.png" alt="Dino Thư ký" width="140">
@@ -54,7 +54,8 @@ Mở đường link `https://<project-id>.web.app` trên **Safari (iPhone)** ho�
 
 ## 📚 Tài liệu hướng dẫn, Prompt & Skill đi kèm
 
-- 📖 **Hướng dẫn từng bước (có ảnh chụp màn hình):** [`docs/Huong-dan-va-Prompt-Thu-ky-Dino-v2.3.pdf`](./docs/Huong-dan-va-Prompt-Thu-ky-Dino-v2.3.pdf) | [`docs/HUONG-DAN-TAO-THU-KY-DINO-TOAN-TAP.md`](./docs/HUONG-DAN-TAO-THU-KY-DINO-TOAN-TAP.md)
+- 📖 **Hướng dẫn xây dựng Dinoky (PDF có ảnh chụp màn hình):** [`docs/Huong-dan-va-Prompt-Dinoky-v2.4.pdf`](./docs/Huong-dan-va-Prompt-Dinoky-v2.4.pdf) | [`docs/HUONG-DAN-TAO-THU-KY-DINO-TOAN-TAP.md`](./docs/HUONG-DAN-TAO-THU-KY-DINO-TOAN-TAP.md)
+- 🌐 **Hướng dẫn đưa tài nguyên lên GitHub (PDF có ảnh chụp):** [`docs/Huong-dan-Dua-Tai-Nguyen-Len-GitHub.pdf`](./docs/Huong-dan-Dua-Tai-Nguyen-Len-GitHub.pdf)
 - 💬 **Bộ Prompt copy-dán cho Antigravity / Codex / Claude / AI Studio:** [`docs/BO-PROMPT-DA-NEN-TANG.md`](./docs/BO-PROMPT-DA-NEN-TANG.md)
 - 🛡️ **Skill quy định kỹ thuật chuẩn Senior (để nâng cấp không tái lỗi):** [`skills/dino-engineering-standards/SKILL.md`](./skills/dino-engineering-standards/SKILL.md)
 - 📋 **Tài liệu đặc tả nghiệp vụ sống (Living SRS):** thư mục [`docs/srs/`](./docs/srs/)
