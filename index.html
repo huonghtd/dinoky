@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dino - Thư ký cá nhân</title>
+  <meta name="description" content="Thư ký cá nhân quản lý công việc, thói quen, lịch, bài đăng và sổ thu chi gia đình.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dino - Thư ký cá nhân">
+  <meta property="og:description" content="Quản lý công việc, thói quen, lịch, bài đăng và sổ thu chi gia đình.">
+  <meta property="og:image" content="https://YOUR-PROJECT-ID.web.app/og-dino.png?v=3">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://YOUR-PROJECT-ID.web.app/og-dino.png?v=3">
+  <meta name="theme-color" content="#0a6962">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Dino Thư ký">
+  <link rel="manifest" href="./manifest.webmanifest?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=3">
+  <link rel="icon" type="image/svg+xml" href="./dino.svg?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3">
+  <script>try{if(localStorage.getItem('dino.theme.v1')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+</head>
+<body>
+<header>
+  <img class="dinoMascot" src="./dino.svg" alt="Dino" width="44" height="44">
+  <strong class="grow">Dino Thư ký</strong>
+  <nav>
+    <button id="home"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11L12 3l9 8v10h-6v-7H9v7H3z"/></svg>Hôm nay</button>
+    <button id="social"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5zM8 9h8M8 13h5"/></svg>Bài đăng</button>
+    <button id="finance"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M16 14h2"/></svg>Thu chi</button>
+    <button id="quickEntry" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h5L21 8l-5-5L4 15v5zM13 6l5 5"/></svg>Nhập việc</button>
+    <button id="report"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10h4v10zM11 20V4h4v16zM18 20V8h4v12z"/></svg>Tổng kết</button>
+  </nav>
+  <button id="syncAllBtn" class="hdrIconBtn" type="button" title="Đồng bộ tất cả dữ liệu (Firebase + Thu chi + Google)" aria-label="Đồng bộ tất cả"><svg class="uiIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.36L3 16" stroke="#0284c7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12a9 9 0 0 1 15.5-6.36L21 8" stroke="#0d9488" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20v-4h4M21 4v4h-4" stroke="#0284c7" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="pipBtn" class="hdrIconBtn" type="button" title="Ghim nổi cửa sổ Dino mini luôn nằm trên mọi ứng dụng" aria-label="Ghim nổi"><svg class="uiIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 4.5l4.5 4.5-3.5 3.5.5 3.5-2 2-4.2-4.2-4.8 4.7-1-1 4.7-4.8L5 8.5l2-2 3.5.5L14 3.5z" fill="#fb7185" fill-opacity=".28" stroke="#e11d48" stroke-width="1.9" stroke-linejoin="round"/></svg></button>
+  <button id="notifyBtn" class="hdrIconBtn" type="button" title="Thông báo nhắc nhở" aria-label="Thông báo nhắc nhở"><svg class="uiIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8.5-3 8.5h18s-3-1.5-3-8.5Z" fill="#fbbf24" fill-opacity=".35" stroke="#d97706" stroke-width="1.9" stroke-linejoin="round"/><path d="M10.3 20a2 2 0 0 0 3.4 0" stroke="#d97706" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button id="themeBtn" class="hdrIconBtn" type="button" title="Chuyển chế độ Sáng / Tối" aria-label="Chế độ Sáng / Tối"></button>
+  <button id="fbBtn" type="button" title="Tài khoản & Đồng bộ đám mây"><span class="fbDot"></span><span id="fbBtnText">Đăng nhập</span></button>
+</header>
+<main>
+  <section class="hero">
+    <svg class="art" viewBox="0 0 650 290" preserveAspectRatio="xMaxYMin slice"><defs><linearGradient id="sky"><stop stop-color="#f0fdfa"/><stop offset="1" stop-color="#e6f0ef"/></linearGradient></defs><path fill="url(#sky)" d="M0 0H650V290H0z"/><circle cx="491" cy="87" r="77" fill="#ffb568" opacity=".23"/><circle cx="491" cy="87" r="56" fill="#ffb574"/><path fill="#c0e4dc" d="M130 161Q289 17 407 85T650 40V290H130"/><path fill="#d1eee7" d="M40 165Q220 26 390 126Q480 160 650 50V290H40"/><path fill="#e6f0ef" d="M0 139Q170 59 323 134T650 92V290H0"/><path fill="#f0fdfa" d="M0 118Q230 170 460 165T650 108V290H0"/><path fill="none" stroke="#0a6962" stroke-width="2.5" stroke-linecap="round" d="M324 45q9-3 15 7 3-10 14-12m5-17q7-3 12 5 4-8 11-8m-96 42q6-2 10 5 4-8 10-7"/></svg>
+    <div class="entryHead">
+      <h1>Chào bạn!</h1>
+      <p id="intro">Bấm micro để nói tiếng Việt hoặc gõ việc rồi bấm Gửi.</p>
+      <button id="openBrief">Điểm ngày</button>
+      <button id="expandEntry" aria-expanded="false" aria-controls="chat">↗ Mở rộng</button>
+    </div>
+    <form id="chat">
+      <textarea id="cmd" rows="1" enterkeyhint="send" maxlength="700" autocomplete="off" aria-label="Nội dung công việc" placeholder="Nói hoặc gõ việc cần làm…"></textarea>
+      <button type="button" id="mic" aria-label="Nói tiếng Việt" title="Nói tiếng Việt"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2M12 19v3M8 22h8"/></svg><span hidden id="stopLabel">Dừng</span></button>
+      <button id="send" type="submit" class="orange" aria-label="Gửi" title="Gửi (Enter)"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 3L3 10l8 3 3 8zM11 13L21 3"/></svg>Gửi</button>
+    </form>
+    <div role="status" id="voiceStatus"></div>
+    <div id="draftPlan" hidden></div>
+    <button hidden id="deviceVoice" type="button">Nhập bằng bàn phím</button>
+    <button id="micSetup" type="button">⚙ Cài đặt micro</button>
+    <div class="examples">
+      <button type="button">8h mai họp nhóm</button>
+      <button type="button">Ưu tiên làm đề IOE</button>
+      <button type="button">Mua sữa, đóng tiền điện</button>
+      <button type="button">Dời họp nhóm sang mai lúc 9h</button>
+    </div>
+    <div role="status" id="notice" aria-live="polite"></div>
+  </section>
+
+  <section id="brief" aria-label="Điểm lịch trong Dino" hidden></section>
+  <div id="moduleView" hidden></div>
+  <div id="board" hidden></div>
+
+  <div class="grid">
+    <section class="card" id="panel">
+      <div class="row">
+        <h2 id="heading" class="grow"></h2>
+        <button class="primary" id="add">＋ Thêm việc</button>
+      </div>
+      <div class="week" id="week"></div>
+      <div id="filters"></div>
+      <div id="list" aria-live="polite">Đang tải lịch…</div>
+    </section>
+
+    <div id="side">
+      <aside class="card" id="timeline"></aside>
+      <aside class="card" id="calbox">
+        <div class="row">
+          <h3 class="grow" id="monthName"></h3>
+          <button class="nav" id="prev" aria-label="Tháng trước">‹</button>
+          <button class="nav" id="next" aria-label="Tháng sau">›</button>
+        </div>
+        <div id="month" class="month"></div>
+        <hr>
+        <div class="row">
+          <button id="now" class="primary">Hôm nay</button>
+          <button id="refresh">Làm mới</button>
+        </div>
+        <p class="muted foot" id="stats"></p>
+      </aside>
+    </div>
+  </div>
+
+  <div class="summary" id="summary"></div>
+  <div class="footBar">
+    <a href="https://tasks.google.com/" target="_blank" rel="noopener">Google Tasks</a>
+    <a href="https://calendar.google.com/" target="_blank" rel="noopener">Google Calendar</a>
+    <button class="linkBtn" id="exportData" type="button">Sao lưu</button>
+    <button class="linkBtn" id="importData" type="button">Khôi phục</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+    <button class="linkBtn" id="checkGoogle" type="button">Kiểm tra Google</button>
+    <button class="linkBtn" id="retryGoogle" type="button">Đồng bộ Google</button>
+    <span role="status" id="googleResult" class="muted"></span>
+  </div>
+</main>
+
+<dialog id="editor">
+  <h2 id="caption">Thêm việc</h2>
+  <div id="editDone" class="donePanel"></div>
+  <label for="title">Tên công việc</label>
+  <input id="title" maxlength="180">
+  <details id="editorNotes"></details>
+  <div class="row">
+    <div class="grow"><label for="day">Ngày</label><input type="date" id="day"></div>
+    <div class="grow"><label for="time">Giờ</label><input type="time" id="time"></div>
+  </div>
+  <div class="formgrid">
+    <div><label for="group">Nhóm</label><select id="group"></select></div>
+    <div><label for="priority">Ưu tiên</label><select id="priority"><option value="1">P1 · Làm ngay</option><option value="2">P2 · Quan trọng</option><option value="3">P3 · Thường</option></select></div>
+  </div>
+  <label for="editPeriod">Buổi nếu không đặt giờ</label>
+  <select id="editPeriod"><option value="am">Sáng</option><option value="pm">Chiều</option></select>
+  <label for="quadChoice">Ma trận ưu tiên</label>
+  <select id="quadChoice">
+    <option value="">Tự động theo ưu tiên và hạn</option>
+    <option value="0">Làm ngay</option>
+    <option value="1">Lên kế hoạch</option>
+    <option value="2">Giao bớt</option>
+    <option value="3">Để sau</option>
+  </select>
+  <label for="minutes">Thời lượng nếu có giờ (phút)</label>
+  <input id="minutes" type="number" min="1" max="1440">
+  <p class="muted foot">Có giờ → Calendar. Không có giờ → Tasks.</p>
+  <p id="err" role="alert"></p>
+  <hr>
+  <div class="row">
+    <button id="del">Xóa</button>
+    <button id="dupTask" type="button" hidden>📋 Nhân bản</button>
+    <div class="grow"></div>
+    <button id="back">Hủy</button>
+    <button id="save" class="primary">Lưu việc</button>
+  </div>
+</dialog>
+
+<dialog id="audioDialog" aria-labelledby="audioTitle">
+  <div class="row"><h2 id="audioTitle">Cài đặt micro</h2><button id="closeAudio" aria-label="Đóng">✕</button></div>
+  <label for="deviceList">Micro đầu vào</label>
+  <select id="deviceList"><option value="">Mặc định của hệ thống</option></select>
+  <progress id="volumeMeter" aria-label="Mức âm thanh" value="0" max="100"></progress>
+  <p id="audioInfo" role="status"></p>
+  <button id="testAudio" class="orange">Thử micro</button>
+  <p class="muted">Khi thử, app chỉ đo âm lượng tại máy trong 10 giây, không lưu bản ghi hay tạo việc.</p>
+  <hr>
+  <p id="audioHint"></p>
+  <div id="fileGroup" hidden>
+    <label for="audioFile">Nhập từ bản ghi tiếng Việt</label>
+    <p>Chrome có thể gửi âm thanh đến dịch vụ nhận dạng trực tuyến. Chỉ chọn bản ghi được phép chia sẻ, tối đa 28 giây và 12 MB.</p>
+    <input type="file" id="audioFile" accept="audio/*" style="margin-bottom:10px">
+  </div>
+  <div class="row"><button id="cancelAudio">Hủy</button><button id="saveAudio" class="primary">Lưu lựa chọn</button></div>
+</dialog>
+
+<div id="moveStatus" role="status" aria-live="polite"></div>
+
+<dialog id="moves" aria-labelledby="moveName">
+  <h3 id="moveName"></h3>
+  <div id="moveDone" class="donePanel"></div>
+  <div id="moveTargets"></div>
+  <hr>
+  <label for="moveDate">Ngày muốn chuyển đến</label>
+  <input type="date" id="moveDate">
+  <label for="moveHalf">Buổi</label>
+  <select id="moveHalf"><option value="am">Sáng</option><option value="pm">Chiều và tối</option></select>
+  <div id="withTime"><label for="moveClock">Giờ hẹn</label><input id="moveClock" type="time"></div>
+  <p id="moveError" role="alert"></p>
+  <div class="row"><button id="moveDup" type="button">📋 Nhân bản</button><div class="grow"></div><button id="moveCancel">Hủy</button><button class="orange" id="moveApply">Chuyển lịch</button></div>
+</dialog>
+
+<div id="hToast" hidden role="status"></div>
+
+<dialog id="firebaseDialog" class="modDialog" aria-labelledby="fbTitle">
+  <div class="row"><h2 id="fbTitle" class="grow">Tài khoản &amp; Đồng bộ</h2><button id="fbClose" type="button" aria-label="Đóng">✕</button></div>
+  <div id="fbStatus" class="fbStatusBox warn">Chưa đăng nhập. Dữ liệu hiện đang lưu trên trình duyệt này.</div>
+  <div id="fbAuthActions" class="row" style="margin:10px 0">
+    <button id="fbSignIn" type="button" class="orange">Đăng nhập Google để đồng bộ</button>
+    <button id="fbSignOut" type="button" hidden>Đăng xuất</button>
+    <button id="fbPushNow" type="button" class="primary" hidden>Đồng bộ ngay</button>
+  </div>
+  <div id="gCalBox" class="fbStatusBox warn" style="margin:10px 0">
+    <div id="gCalStatus">Google Calendar &amp; Tasks: Chưa kết nối.</div>
+    <div class="row" style="margin-top:8px">
+      <button id="fbConnectGoogle" type="button" class="primary">📅 Kết nối Google Calendar &amp; Tasks</button>
+      <button id="fbPullGoogle" type="button" class="pill" hidden>⬇ Kéo lịch &amp; việc về ngay</button>
+    </div>
+  </div>
+  <p id="fbErr" class="late" role="alert"></p>
+  <hr>
+  <section style="margin:10px 0">
+    <h3 style="margin-bottom:4px">Sổ thu chi dùng chung (Gia đình / Nhóm)</h3>
+    <p class="muted" style="margin:0 0 8px">Chỉ chia sẻ riêng <b>Thu chi</b> cho người có đúng mã sổ. <b>Công việc, Thói quen và Bài đăng</b> luôn giữ riêng tư tuyệt đối.</p>
+    <div id="fbFamilyStatus" class="fbStatusBox warn" style="margin-bottom:10px">Chưa kết nối sổ chung (đang dùng sổ cá nhân).</div>
+    <div id="fbFamilyBooks" class="famBookList" style="margin-bottom:10px"></div>
+    <div style="margin-bottom:10px">
+      <label for="fbPayer">Vai trò mặc định trên máy này</label>
+      <select id="fbPayer"><option value="Mẹ chi">Mẹ chi</option><option value="Ba chi">Ba chi</option></select>
+    </div>
+    <div id="fbFamilyConnectedActions" class="row" style="gap:6px;flex-wrap:wrap" hidden>
+      <button id="fbCopyInvite" type="button" class="primary">Chép link mời</button>
+      <button id="fbAddNewBook" type="button" class="pill addPill">＋ Thêm sổ chung mới</button>
+      <button id="fbLeaveFamily" type="button" class="pill">Về sổ cá nhân</button>
+    </div>
+    <div id="fbFamilyAddBox" class="famAddBox">
+      <div class="row2">
+        <div>
+          <label for="fbFamilyName">Tên gợi nhớ (tùy chọn)</label>
+          <input id="fbFamilyName" maxlength="40" placeholder="VD: Gia đình, Nhóm du lịch…">
+        </div>
+        <div>
+          <label for="fbFamilyId">Mã sổ hoặc dán link mời</label>
+          <input id="fbFamilyId" maxlength="120" placeholder="Dán mã GD-... hoặc bấm Tạo mã">
+        </div>
+      </div>
+      <div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap">
+        <button id="fbGenFamily" type="button" class="pill addPill">Tạo mã mới</button>
+        <button id="fbSaveFamily" type="button" class="primary">Kết nối sổ này</button>
+        <button id="fbCancelAddBook" type="button" class="pill" hidden>Hủy</button>
+      </div>
+    </div>
+  </section>
+  <details id="fbConfigDetails" hidden>
+    <summary>Cấu hình nâng cao</summary>
+    <textarea id="fbConfigInput" class="fbCode"></textarea>
+    <div class="row" style="margin-top:8px">
+      <button id="fbClearCfg" type="button">Xóa cấu hình</button>
+      <div class="grow"></div>
+      <button id="fbSaveCfg" type="button" class="primary">Lưu cấu hình</button>
+    </div>
+  </details>
+</dialog>
+
+<dialog id="notifyDialog" class="modDialog" aria-labelledby="notifyTitle">
+  <div class="row"><h2 id="notifyTitle" class="grow">🔔 Thông báo nhắc nhở từ Dino</h2><button id="notifyClose" type="button" aria-label="Đóng">✕</button></div>
+  <div id="notifyStatusBox" class="fbStatusBox warn">Thông báo đang tắt. Bấm nút bên dưới để bật nhắc nhở trên máy tính này.</div>
+  <div class="row" style="margin:10px 0">
+    <button id="notifyToggleBtn" type="button" class="orange">🔔 Bật thông báo nhắc nhở</button>
+    <button id="notifyTestBtn" type="button" class="pill">Thử thông báo ngay</button>
+  </div>
+  <hr>
+  <div style="display:grid;gap:8px;margin:10px 0">
+    <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="nBefore15"> Nhắc trước 15 phút với việc có đặt giờ</label>
+    <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="nAtTime"> Nhắc đúng giờ hẹn</label>
+    <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="nFamilyExp"> Báo ngay khi chồng/vợ nhập khoản Thu chi mới</label>
+    <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="nSound"> Kèm âm thanh chuông báo nhẹ</label>
+  </div>
+  <div class="row2" style="margin:10px 0">
+    <div>
+      <label for="nMorning">Giờ nhắc Điểm ngày (sáng)</label>
+      <input type="time" id="nMorning">
+    </div>
+    <div>
+      <label for="nEvening">Giờ nhắc Thói quen &amp; Thu chi (tối)</label>
+      <input type="time" id="nEvening">
+    </div>
+  </div>
+  <p class="muted foot">Để trống ô giờ nếu không muốn nhắc khung giờ đó. Khi dùng bản nổi Windows của Dino, thông báo vẫn tự báo kể cả khi tắt Chrome.</p>
+  <div class="row" style="margin-top:10px">
+    <div class="grow"></div>
+    <button id="notifySaveBtn" type="button" class="primary">Lưu cài đặt</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  const b=document.getElementById('themeBtn');
+  if(!b)return;
+  const moon='<svg class="uiIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z" fill="#818cf8" fill-opacity=".35" stroke="#4f46e5" stroke-width="1.9" stroke-linejoin="round"/></svg>';
+  const sun='<svg class="uiIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="#fbbf24" fill-opacity=".45" stroke="#f59e0b" stroke-width="1.9"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="#f59e0b" stroke-width="1.9" stroke-linecap="round"/></svg>';
+  const sync=()=>{const d=document.documentElement.dataset.theme==='dark';b.innerHTML=d?sun:moon;b.title=d?'Chuyển sang Chế độ Sáng':'Chuyển sang Chế độ Tối'};
+  sync();
+  b.onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('dino.theme.v1',next)}catch{};sync()};
+})();
+</script>
+<script type="module" src="/src/features/shell/main.js"></script>
+</body>
+</html>

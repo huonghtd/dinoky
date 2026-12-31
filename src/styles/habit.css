@@ -1,0 +1,39 @@
+.hBlock,.hDialog{--jade:#086c63;--mint:#e7f6f1;--line:#d1e8e2;color:#183c42;background:white;border:1px solid var(--line);border-radius:22px;min-width:0;padding:20px;display:grid;gap:13px;text-align:left;line-height:1.45}
+.hbt[hidden],.hDialog:not([open]),#hToast[hidden]{display:none!important}
+.hBlock{margin:18px 0;max-width:100%;grid-template-columns:minmax(0,1fr)}
+.hquick{background:linear-gradient(110deg,#effbf6,#fffaf2)}
+.hFlex,.hChips{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.hFlex>:first-child{margin-right:auto}
+.hbt:is(h2,h3,p){margin:0;color:var(--jade);line-height:1.35}
+.hbt:is(h2,h3){font-size:clamp(18px,2vw,23px)}
+.hbt small{color:#50676a;font-size:13px;display:block}
+button.hbt,.hDialog input,.hDialog select{border:1px solid var(--line);border-radius:13px;padding:9px 13px;background:white;font:inherit;font-size:15px;color:var(--jade);min-height:42px;cursor:pointer;overflow-wrap:anywhere;white-space:normal;max-width:100%}
+button.hbt:hover:not(:disabled){border-color:#149888;box-shadow:0 2px 7px #00695817}
+.hbt.hNew,.hbt.hPart{background:#ffebd2;color:#894109;border-color:#ffd3a1}
+.hbt.hGood,.hbt.hMain{background:#0b786e;color:white;border-color:transparent}
+.hScore{font-size:15px;color:#096b63;font-variant-numeric:tabular-nums}
+.hTrack{height:6px;background:#deede8;border-radius:6px;overflow:hidden}.hTrack i{height:100%;display:block;background:#25aa94;transition:width .2s}
+.hScroll{overflow-x:auto;scrollbar-color:#97cfc4 #f1f9f6}
+.hScroll table{width:100%;border-collapse:separate;border-spacing:0;table-layout:auto;white-space:nowrap;font-size:14px}
+.hScroll :is(td,th){border:0;border-bottom:1px solid #e2efed;text-align:center;padding:7px 5px;color:#37625f}
+.hScroll th:first-child{position:sticky;left:0;background:white;z-index:1;min-width:128px;width:20%;white-space:normal;text-align:left;box-shadow:3px 0 5px #1b716009}
+.hScroll .hName{font-weight:650;text-align:left;background:none;padding:0;min-height:32px;border:0}
+.hScroll td button{font-size:18px;padding:4px;min-width:42px}
+.hScroll td button:disabled{opacity:.4;cursor:default}
+.hNow{background:#f0faf7}
+.hDialog{width:min(440px,94vw);max-height:90dvh;overflow:auto;box-shadow:0 15px 50px #163c4233;margin:auto}
+.hDialog::backdrop{background:#17363f66}
+.hDialog label{font-size:14px;display:grid;gap:4px;font-weight:600;min-width:0}
+.hDialog :is(input,select){font-size:16px;width:100%;min-width:0}
+.hDialog .hChips button{min-width:40px;padding:6px}
+.hDialog summary{cursor:pointer;color:var(--jade);padding:8px 0}
+.hDialog details>*{margin-block:6px}.hPair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hDialog .hErr{font-size:14px;color:#a6421d}.hErr:empty{display:none}
+.hSaving button.hbt{pointer-events:none;opacity:.75}
+.hHeat{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:14px}
+.hHeat span{border-radius:9px;background:#f3f8f7;padding:8px 0}
+.hHeat .hMiss{background:#dce6e5}
+.hRow{border-top:1px solid var(--line);padding-top:10px;font-size:15px}
+#hToast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);z-index:55;background:#075e59;color:white;padding:10px 16px;border-radius:16px;box-shadow:0 6px 18px #17464133;width:max-content;max-width:92%;display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}
+#hToast button{color:#805017;white-space:nowrap;min-height:38px}
+@media(max-width:600px){.hBlock{padding:13px;gap:10px}.hBlock .hChips button{font-size:14px;padding:8px}.hweek .hFlex h2{width:100%}.hScroll th:first-child{min-width:114px}.hFlex button{padding:8px 10px}.hDialog{padding:16px}.hScroll td button{min-width:41px}.hquick .hFlex{gap:6px}.hquick .hFlex h3{font-size:16px}.hquick .hNew{font-size:14px}}
