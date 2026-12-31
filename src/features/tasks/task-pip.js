@@ -140,11 +140,11 @@ export async function toggleDinoPip(opts) {
   const w = await window.documentPictureInPicture.requestWindow({ width: 348, height: 490 })
   pipWin = w
   const doc = w.document
-  doc.title = 'Dino Ghim nổi'
+  doc.title = 'Dinoky Ghim nổi'
   const style = doc.createElement('style'); style.textContent = buildStyles(); doc.head.appendChild(style)
   const iconUrl = new URL('./dino.svg', window.location.href).href
   doc.body.innerHTML = `
-    <div class="top"><img src="${iconUrl}" alt="Dino"><strong>Dino Ghim nổi</strong><button id="pipExpand" type="button">↗ Mở lớn</button></div>
+    <div class="top"><img src="${iconUrl}" alt="Dinoky"><strong>Dinoky Ghim nổi</strong><button id="pipExpand" type="button">↗ Mở lớn</button></div>
     <div class="tabs"><button id="pipTabTasks" type="button" class="active">📋 Việc hôm nay</button><button id="pipTabFin" type="button">💳 Ghi thu chi</button></div>
     <form id="pipQuickBar" class="quick"><input id="pipQuickInput" maxlength="200" placeholder="Gõ việc nhanh..."><button type="submit">Gửi</button></form>
     <div id="pipMsg" class="msg"></div><div id="pipBody" class="body"></div>`

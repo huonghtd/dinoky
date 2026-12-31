@@ -1,8 +1,8 @@
-﻿# Dino Thư ký — Biểu tượng nổi gọn nhẹ trên màn hình Windows
-# Thuần WPF (không VBS, không biên dịch mã Win32) để thân thiện tuyệt đối với trình diệt virus.
-# - Bấm vào chú Dino -> mở cửa sổ Dino toàn màn hình (dùng đúng bản Chrome đã đăng nhập).
-# - Khi bấm X tắt cửa sổ Dino -> chú Dino nổi vẫn luôn ở đó, bấm lại là mở lại ngay!
-# - Giữ chuột trái kéo để di chuyển vị trí · Chuột phải để ẩn/thoát.
+# Dino Thu k� � Bi?u tu?ng n?i g?n nh? tr�n m�n h�nh Windows
+# Thu?n WPF (kh�ng VBS, kh�ng bi�n d?ch m� Win32) d? th�n thi?n tuy?t d?i v?i tr�nh di?t virus.
+# - B?m v�o ch� Dino -> m? c?a s? Dino to�n m�n h�nh (d�ng d�ng b?n Chrome d� dang nh?p).
+# - Khi b?m X t?t c?a s? Dino -> ch� Dino n?i v?n lu�n ? d�, b?m l?i l� m? l?i ngay!
+# - Gi? chu?t tr�i k�o d? di chuy?n v? tr� � Chu?t ph?i d? ?n/tho�t.
 
 $ErrorActionPreference = 'SilentlyContinue'
 
@@ -12,7 +12,7 @@ Add-Type -AssemblyName WindowsBase
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 
-# Ngăn mở trùng nhiều biểu tượng
+# Ngan m? tr�ng nhi?u bi?u tu?ng
 $createdNew = $false
 $mutex = New-Object System.Threading.Mutex($true, "Local\DinoFloatingIconV2", [ref]$createdNew)
 if (-not $createdNew) { exit 0 }
@@ -37,7 +37,7 @@ function Save-BubblePos {
     try { $Pos | ConvertTo-Json | Set-Content -Path $ConfigPath -Encoding UTF8 } catch {}
 }
 
-# Tìm Chrome (ưu tiên bản chị đã cài & đăng nhập), dự phòng Edge
+# T�m Chrome (uu ti�n b?n ch? d� c�i & dang nh?p), d? ph�ng Edge
 $ChromeExe = @(
     "C:\Program Files\Google\Chrome\Application\chrome.exe",
     "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
@@ -50,15 +50,15 @@ $EdgeExe = @(
 ) | Where-Object { Test-Path $_ } | Select-Object -First 1
 
 function Open-DinoApp {
-    # Thử kích hoạt cửa sổ Dino đang mở (nếu có) bằng WScript.Shell AppActivate
+    # Th? k�ch ho?t c?a s? Dino dang m? (n?u c�) b?ng WScript.Shell AppActivate
     try {
         $ws = New-Object -ComObject WScript.Shell
-        if ($ws.AppActivate("Dino - Thư ký")) {
+        if ($ws.AppActivate("Dino - Thu k�")) {
             return
         }
     } catch {}
 
-    # Nếu chưa mở (hoặc vừa bấm X tắt) -> mở lại cửa sổ Dino toàn màn hình ngay!
+    # N?u chua m? (ho?c v?a b?m X t?t) -> m? l?i c?a s? Dino to�n m�n h�nh ngay!
     if ($ChromeExe) {
         Start-Process -FilePath $ChromeExe -ArgumentList "--app=$DinoUrl","--start-maximized" -WindowStyle Maximized
     } elseif ($EdgeExe) {
@@ -68,7 +68,7 @@ function Open-DinoApp {
     }
 }
 
-# Nạp ảnh Dino nền trong suốt vào bộ nhớ
+# N?p ?nh Dino n?n trong su?t v�o b? nh?
 $wpfImgSource = $null
 if (Test-Path $TransPngPath) {
     try {
@@ -85,7 +85,7 @@ if (Test-Path $TransPngPath) {
     } catch {}
 }
 
-# Giao diện biểu tượng Dino tròn nổi không nền (hoặc nền trong suốt có đổ bóng mềm)
+# Giao di?n bi?u tu?ng Dino tr�n n?i kh�ng n?n (ho?c n?n trong su?t c� d? b�ng m?m)
 $xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -97,7 +97,7 @@ $xaml = @"
         ResizeMode="NoResize"
         Width="78" Height="78"
         Cursor="Hand"
-        ToolTip="Dino Thư ký — Bấm để mở toàn màn hình · Kéo để di chuyển · Chuột phải để đóng">
+        ToolTip="Dino Thu k� � B?m d? m? to�n m�n h�nh � K�o d? di chuy?n � Chu?t ph?i d? d�ng">
   <Grid Margin="8" Background="#01000000">
     <Image x:Name="DinoImg" Width="62" Height="62" Stretch="Uniform"
            RenderOptions.BitmapScalingMode="HighQuality">
@@ -116,14 +116,14 @@ if ($null -ne $wpfImgSource) {
     $dinoImg.Source = $wpfImgSource
 }
 
-# Phóng nhẹ khi rê chuột qua
+# Ph�ng nh? khi r� chu?t qua
 $dinoImg.RenderTransformOrigin = New-Object System.Windows.Point(0.5, 0.5)
 $scale = New-Object System.Windows.Media.ScaleTransform(1.0, 1.0)
 $dinoImg.RenderTransform = $scale
 $win.Add_MouseEnter({ $scale.ScaleX = 1.09; $scale.ScaleY = 1.09 })
 $win.Add_MouseLeave({ $scale.ScaleX = 1.0;  $scale.ScaleY = 1.0  })
 
-# Vị trí góc dưới phải màn hình
+# V? tr� g�c du?i ph?i m�n h�nh
 $wa = [System.Windows.SystemParameters]::WorkArea
 if ($Pos.X -ge 0 -and $Pos.Y -ge 0 -and $Pos.X -lt $wa.Right -and $Pos.Y -lt $wa.Bottom) {
     $win.Left = $Pos.X
@@ -133,7 +133,7 @@ if ($Pos.X -ge 0 -and $Pos.Y -ge 0 -and $Pos.X -lt $wa.Right -and $Pos.Y -lt $wa
     $win.Top  = $wa.Bottom - $win.Height - 14
 }
 
-# Kéo để di chuyển, bấm 1 cái để mở Dino toàn màn hình
+# K�o d? di chuy?n, b?m 1 c�i d? m? Dino to�n m�n h�nh
 $script:sx = 0.0
 $script:sy = 0.0
 $win.Add_MouseLeftButtonDown({
@@ -150,12 +150,12 @@ $win.Add_MouseLeftButtonDown({
     }
 })
 
-# Menu chuột phải đơn giản
+# Menu chu?t ph?i don gi?n
 $menu = New-Object System.Windows.Forms.ContextMenuStrip
-$miOpen = $menu.Items.Add("Mở Dino toàn màn hình")
+$miOpen = $menu.Items.Add("M? Dino to�n m�n h�nh")
 $miOpen.Add_Click({ Open-DinoApp })
 [void]$menu.Items.Add("-")
-$miExit = $menu.Items.Add("Ẩn / Thoát biểu tượng nổi Dino")
+$miExit = $menu.Items.Add("?n / Tho�t bi?u tu?ng n?i Dino")
 $miExit.Add_Click({ $win.Close() })
 
 $win.Add_MouseRightButtonUp({

@@ -35,7 +35,7 @@ export function initAppShell({ reloadAll, renderAll, toast }) {
       const blob = new Blob([JSON.stringify(exportDinoBackup(), null, 2)], { type: 'application/json' })
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
-      a.href = url; a.download = `dino-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click()
+      a.href = url; a.download = `dinoky-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click()
       setTimeout(() => URL.revokeObjectURL(url), 1000)
       toast('Đã tải xuống bản sao lưu JSON (Việc, Thói quen, Bài đăng, Thu chi).')
     }
@@ -374,14 +374,14 @@ export function initAppShell({ reloadAll, renderAll, toast }) {
         const perm = await requestNotifyPermission()
         if (perm === 'granted') {
           saveNotifyPrefs({ enabled: true }); paintNotifyUi()
-          sendDinoNotification('🦖 Dino đã bật nhắc nhở!', 'Dino sẽ tự nhắc việc đến giờ và thông báo sổ thu chi gia đình.')
+          sendDinoNotification('Dinoky đã bật nhắc nhở!', 'Dinoky sẽ tự nhắc việc đến giờ và thông báo sổ thu chi gia đình.')
           toast('Đã bật thông báo nhắc nhở!')
         } else { paintNotifyUi(); toast('Chị chưa cấp quyền thông báo cho Dino.') }
       } catch (e) { toast(e.message || 'Không bật được thông báo.') }
     }
     $('notifyTestBtn').onclick = async () => {
       try {
-        if ((await requestNotifyPermission()) === 'granted') sendDinoNotification('🦖 Thử thông báo từ Dino', 'Chuông báo & thông báo đang hoạt động tốt!')
+        if ((await requestNotifyPermission()) === 'granted') sendDinoNotification('Thử thông báo từ Dinoky', 'Chuông báo & thông báo đang hoạt động tốt!')
         else toast('Hãy bấm Cho phép thông báo để thử nhé.')
       } catch (e) { toast(e.message || 'Không gửi được thông báo thử.') }
     }

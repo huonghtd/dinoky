@@ -1,7 +1,7 @@
 {
-  "name": "Dino - Thư ký cá nhân",
-  "short_name": "Dino Thư ký",
-  "description": "Thư ký cá nhân quản lý công việc, thói quen, lịch, bài đăng và thu chi gia đình.",
+  "name": "Dinoky",
+  "short_name": "Dinoky",
+  "description": "Dinoky — Trợ lý cá nhân quản lý công việc, thói quen, lịch, bài đăng và sổ thu chi gia đình.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -11,19 +11,19 @@
   "lang": "vi",
   "icons": [
     {
-      "src": "./icon-192.png?v=3",
+      "src": "./icon-192.png?v=4",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png?v=3",
+      "src": "./icon-512.png?v=4",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./dino.svg?v=3",
+      "src": "./dino.svg?v=4",
       "sizes": "any",
       "type": "image/svg+xml"
     }
