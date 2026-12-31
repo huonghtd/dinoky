@@ -1,16 +1,12 @@
 // Đồng bộ trực tiếp Google Calendar API v3 & Google Tasks API v1 từ trình duyệt
-// Lưu phiên bền vững trong localStorage + tự động gia hạn ngầm qua Google Identity Services (GIS) khi token 1 giờ hết hạn.
-import { getSavedFirebaseConfig } from './firebase-app.js'
+// Lưu phiên bền vững trong localStorage để không mất kết nối khi đóng/mở lại Chrome App hoặc Dino Bubble.
 
 const G_TOKEN_KEY = 'dino.google.token.v1'
-const G_SCOPES = 'https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/tasks'
 
 let googleToken = null
 let googleTokenExp = 0
 let googleEmail = ''
 let googleLinked = false
-let gisLoadPromise = null
-let silentRefreshPromise = null
 
 function loadSavedToken() {
   try {
@@ -70,72 +66,8 @@ export function getGoogleTokenState() {
   }
 }
 
-function loadGisScript() {
-  if (window.google?.accounts?.oauth2) return Promise.resolve(true)
-  if (!gisLoadPromise) {
-    gisLoadPromise = new Promise(resolve => {
-      const s = document.createElement('script')
-      s.src = 'https://accounts.google.com/gsi/client'
-      s.async = true
-      s.defer = true
-      s.onload = () => resolve(!!window.google?.accounts?.oauth2)
-      s.onerror = () => { gisLoadPromise = null; resolve(false) }
-      document.head.appendChild(s)
-    })
-  }
-  return gisLoadPromise
-}
-
-export async function trySilentRefreshGoogleToken(fallbackEmail = '') {
-  if (!googleLinked) return false
-  if (googleToken && Date.now() < googleTokenExp - 60000) return true
-  const clientId = getSavedFirebaseConfig()?.googleOAuthClientId
-  if (!clientId) return false
-  if (silentRefreshPromise) return silentRefreshPromise
-
-  silentRefreshPromise = (async () => {
-    try {
-      const ready = await loadGisScript()
-      if (!ready) return false
-      const hint = googleEmail || fallbackEmail || ''
-      return await new Promise(resolve => {
-        let settled = false
-        const done = ok => { if (!settled) { settled = true; clearTimeout(timer); resolve(ok) } }
-        const timer = setTimeout(() => done(false), 6000)
-        try {
-          const client = window.google.accounts.oauth2.initTokenClient({
-            client_id: clientId,
-            scope: G_SCOPES,
-            hint,
-            prompt: '',
-            callback: resp => {
-              if (resp?.access_token) {
-                setGoogleAccessToken(resp.access_token, hint, Number(resp.expires_in) || 3500)
-                done(true)
-              } else {
-                done(false)
-              }
-            },
-            error_callback: () => done(false)
-          })
-          client.requestAccessToken({ prompt: '' })
-        } catch {
-          done(false)
-        }
-      })
-    } catch {
-      return false
-    } finally {
-      silentRefreshPromise = null
-    }
-  })()
-  return silentRefreshPromise
-}
-
 async function ensureValidGoogleToken() {
-  if (googleToken && Date.now() < googleTokenExp - 30000) return true
-  if (googleLinked) return await trySilentRefreshGoogleToken()
-  return false
+  return !!googleToken && Date.now() < googleTokenExp - 30000
 }
 
 function isYearlyTask(t) {
@@ -168,10 +100,7 @@ async function gFetch(url, opts = {}, retried = false) {
   })
   if (res.status === 401 && !retried) {
     setGoogleAccessToken(null)
-    if (await trySilentRefreshGoogleToken()) {
-      return gFetch(url, opts, true)
-    }
-    throw Error('Phiên Google đã hết hạn. Hãy bấm "Làm mới kết nối" để tiếp tục.')
+    throw Error('Phiên Google đã hết hạn. Hãy bấm "Làm mới kết nối (1 chạm)" để tiếp tục.')
   }
   return res
 }

@@ -16,7 +16,7 @@
   - Giữ `authDomain` chuẩn `*.firebaseapp.com` trong `DEFAULT_FIREBASE_CONFIG` để tránh lỗi `400 redirect_uri_mismatch`.
   - Dùng `signInWithPopup` trước, tự fallback sang `signInWithRedirect` khi popup bị chặn (`auth/popup-blocked`) và xử lý `getRedirectResult` lúc khởi động.
   - Phiên Google Calendar & Tasks (`dino.google.token.v1`) bắt buộc lưu trong `localStorage` (kèm cờ `linked: true` + `email`), **không** dùng `sessionStorage` để tránh mất kết nối mỗi khi đóng/mở lại cửa sổ Chrome App hoặc Dino Bubble.
-  - Khi Access Token 1 giờ hết hạn hoặc gặp `401`, `google-calendar.js` tự động gọi gia hạn ngầm qua Google Identity Services (`prompt: ''` + `hint: email`, chống gọi trùng single-flight). Chỉ khi trình duyệt chặn gia hạn ngầm mới giữ trạng thái `linked: true` và hiện nút làm mới 1 chạm (`login_hint` không bắt cấp lại quyền `consent`).
+  - Khi Access Token 1 giờ hết hạn hoặc gặp `401`, giữ nguyên trạng thái `linked: true` + `email` và dùng Firebase Auth `signInWithPopup` với `login_hint` (không ép `prompt: 'consent'`, không dùng GIS client trực tiếp để tránh lỗi `400 origin_mismatch` trên tên miền tùy chỉnh); bấm "Làm mới kết nối (1 chạm)" hoặc "Kéo lịch & việc về ngay" sẽ tự gia hạn và kéo dữ liệu trong 1 chạm.
 - **`BR-UI-01` — Giao diện tối giản, không giựt màn hình & Dark Mode:**
   - `html { overflow-y: scroll; scrollbar-gutter: stable }` để chuyển tab không bị dịch ngang.
   - Mọi tab khi bấm đều giữ thanh tiêu đề cố định trên cùng (`window.scrollTo(0, 0)`), không tự cuộn mất header.

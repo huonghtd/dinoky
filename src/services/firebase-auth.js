@@ -25,7 +25,7 @@ export async function connectGoogleCalendarAndTasks({ loginHint = '', forceConse
   provider.addScope('https://www.googleapis.com/auth/tasks')
   const params = {}
   if (forceConsent) params.prompt = 'consent'
-  else if (loginHint) { params.login_hint = loginHint; params.prompt = 'select_account' }
+  else if (loginHint) params.login_hint = loginHint
   else params.prompt = 'consent'
   provider.setCustomParameters(params)
   try {

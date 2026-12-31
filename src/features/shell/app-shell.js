@@ -11,7 +11,7 @@ import {
   initFirebaseSync, pushSnapshotToCloud, scheduleCloudPush,
   getFirebaseState, reconnectFamilySync, syncAllWithCloud
 } from '../../services/firebase-sync.js'
-import { setGoogleAccessToken, getGoogleTokenState, checkGoogleConnection, trySilentRefreshGoogleToken } from '../../services/google-calendar.js'
+import { setGoogleAccessToken, getGoogleTokenState, checkGoogleConnection } from '../../services/google-calendar.js'
 import {
   getNotifyPrefs, saveNotifyPrefs, requestNotifyPermission,
   sendDinoNotification, startNotificationWatcher
@@ -128,7 +128,7 @@ export function initAppShell({ reloadAll, renderAll, toast }) {
     if (gs.connected) {
       gCalStatus.textContent = `Google Calendar & Tasks: Đã kết nối (${gs.email || 'tài khoản Google'}).`
     } else if (gs.needsRefresh) {
-      gCalStatus.textContent = `Google Calendar & Tasks: Đã liên kết (${gs.email || 'Google'}) · Phiên đang chờ tự gia hạn.`
+      gCalStatus.textContent = `Google Calendar & Tasks: Đã liên kết (${gs.email || 'Google'}) · Phiên 1 giờ đã hết hạn, bấm làm mới 1 chạm.`
     } else {
       gCalStatus.textContent = 'Google Calendar & Tasks: Chưa kết nối.'
     }
@@ -174,12 +174,7 @@ export function initAppShell({ reloadAll, renderAll, toast }) {
   }
 
   const bootFirebase = () => initFirebaseSync({
-    onStateChange: state => {
-      paintFirebaseUi(state)
-      if (state.connected && getGoogleTokenState().needsRefresh) {
-        trySilentRefreshGoogleToken(state.user?.email || '').then(ok => { if (ok) paintGoogleCalUi() })
-      }
-    },
+    onStateChange: paintFirebaseUi,
     getLocalSnapshot: getSnapshot,
     onGoogleToken: async ({ accessToken, email }) => {
       if (!accessToken) return
@@ -210,9 +205,6 @@ export function initAppShell({ reloadAll, renderAll, toast }) {
       if (fbFamilyName) fbFamilyName.value = ''
       paintFirebaseUi(getFirebaseState())
       paintGoogleCalUi()
-      if (getGoogleTokenState().needsRefresh) {
-        trySilentRefreshGoogleToken(getFirebaseState().user?.email || '').then(ok => { if (ok) paintGoogleCalUi() })
-      }
       paintFamilyUi()
       fbDialog.showModal()
     }
@@ -289,12 +281,6 @@ export function initAppShell({ reloadAll, renderAll, toast }) {
         try {
           const gs = getGoogleTokenState()
           const emailHint = gs.email || getFirebaseState().user?.email || ''
-          // Thử gia hạn ngầm trước nếu đã từng liên kết
-          if (gs.needsRefresh && await trySilentRefreshGoogleToken(emailHint)) {
-            paintGoogleCalUi()
-            await runPullFromGoogle()
-            return
-          }
           const res = await connectGoogleCalendarAndTasks({ loginHint: emailHint, forceConsent: !gs.linked })
           if (res?.redirected) return
           setGoogleAccessToken(res.accessToken, res.email); paintGoogleCalUi()
@@ -304,7 +290,21 @@ export function initAppShell({ reloadAll, renderAll, toast }) {
         } catch (e) { fbErr.textContent = e.message || 'Không kết nối được Google Calendar & Tasks.' }
       }
     }
-    if (fbPullGoogle) fbPullGoogle.onclick = async () => { fbErr.textContent = ''; try { await runPullFromGoogle() } catch (e) { fbErr.textContent = e.message } }
+    if (fbPullGoogle) {
+      fbPullGoogle.onclick = async () => {
+        fbErr.textContent = ''
+        try {
+          const gs = getGoogleTokenState()
+          if (!gs.connected) {
+            const emailHint = gs.email || getFirebaseState().user?.email || ''
+            const res = await connectGoogleCalendarAndTasks({ loginHint: emailHint, forceConsent: false })
+            if (res?.redirected) return
+            setGoogleAccessToken(res.accessToken, res.email); paintGoogleCalUi()
+          }
+          await runPullFromGoogle()
+        } catch (e) { fbErr.textContent = e.message }
+      }
+    }
     fbPushNow.onclick = async () => {
       fbErr.textContent = ''
       try { await pushSnapshotToCloud(getSnapshot()); toast('Đã đồng bộ lên Firebase thành công!') }
