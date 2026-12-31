@@ -43,6 +43,9 @@ description: Bộ quy tắc kiến trúc, SRP, quản trị dữ liệu, đồng
 3. **Chống giật giao diện (Layout Shift).**
    - Giữ thanh cuộn ổn định (`overflow-y: scroll; scrollbar-gutter: stable`).
    - Khi chuyển tab, dùng `window.scrollTo(0, 0)` thay vì `scrollIntoView` trên phần tử con gây nhảy trang.
+4. **Hệ thống Icon chuẩn (100% Hình vẽ SVG có màu — Zero Emoji/Bitmap).**
+   - Toàn bộ icon nút bấm, tab, trạng thái và thành viên phải dùng hình vẽ **SVG có màu (Duotone SVG)** đặt tập trung tại `src/shared/ui-icons.js` và `src/shared/member-icons.js`.
+   - Tuyệt đối không dùng emoji Unicode hay ảnh PNG/bitmap làm icon giao diện. Khi chỉnh sửa chế độ Tối (Dark Mode), không thay đổi bảng màu Chế độ Sáng (Light Mode) đã đạt chuẩn.
 
 ---
 
