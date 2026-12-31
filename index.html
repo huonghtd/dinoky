@@ -143,12 +143,12 @@
   <p class="muted foot">Có giờ → Calendar. Không có giờ → Tasks.</p>
   <p id="err" role="alert"></p>
   <hr>
-  <div class="row">
+  <div class="row editorFoot">
     <button id="del">Xóa</button>
-    <button id="dupTask" type="button" hidden>📋 Nhân bản</button>
+    <button id="dupTask" type="button" class="uiBtnIcon" hidden><svg class="uiIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5" fill="#5eead4" fill-opacity=".28" stroke="#0d9488" stroke-width="1.9"/><path d="M15.5 8.5V6A2 2 0 0 0 13.5 4H6A2 2 0 0 0 4 6v7.5a2 2 0 0 0 2 2h2.5" stroke="#0284c7" stroke-width="1.9" stroke-linecap="round"/></svg><span>Nhân bản</span></button>
     <div class="grow"></div>
     <button id="back">Hủy</button>
-    <button id="save" class="primary">Lưu việc</button>
+    <button id="save" class="primary uiBtnIcon"><svg class="uiIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h9.4a1.5 1.5 0 0 1 1.06.44l2.6 2.6A1.5 1.5 0 0 1 20 7.1v12.4a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 5 19.5v-15Z" fill="#2dd4bf" fill-opacity=".24" stroke="#0d9488" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.5 3v5h6.5V3M8.5 21v-6.5h7V21" stroke="#0d9488" stroke-width="1.8" stroke-linejoin="round"/></svg><span id="saveLbl">Lưu việc</span></button>
   </div>
 </dialog>
 
@@ -183,7 +183,7 @@
   <select id="moveHalf"><option value="am">Sáng</option><option value="pm">Chiều và tối</option></select>
   <div id="withTime"><label for="moveClock">Giờ hẹn</label><input id="moveClock" type="time"></div>
   <p id="moveError" role="alert"></p>
-  <div class="row"><button id="moveDup" type="button">📋 Nhân bản</button><div class="grow"></div><button id="moveCancel">Hủy</button><button class="orange" id="moveApply">Chuyển lịch</button></div>
+  <div class="row editorFoot"><button id="moveDup" type="button" class="uiBtnIcon"><svg class="uiIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5" fill="#5eead4" fill-opacity=".28" stroke="#0d9488" stroke-width="1.9"/><path d="M15.5 8.5V6A2 2 0 0 0 13.5 4H6A2 2 0 0 0 4 6v7.5a2 2 0 0 0 2 2h2.5" stroke="#0284c7" stroke-width="1.9" stroke-linecap="round"/></svg><span>Nhân bản</span></button><div class="grow"></div><button id="moveCancel">Hủy</button><button class="orange" id="moveApply">Chuyển lịch</button></div>
 </dialog>
 
 <div id="hToast" hidden role="status"></div>

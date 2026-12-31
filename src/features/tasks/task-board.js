@@ -632,7 +632,7 @@ export function initTaskBoard({ lunarStarts, toast, onMountHabit, onRenderTab, o
     if (busy) { render(); return }
     busy = true; $('save').disabled = true
     const editing = $('editor').open
-    if (editing) { $('err').textContent = ''; $('editor').inert = true; $('save').textContent = 'Đang lưu…' }
+    if (editing) { $('err').textContent = ''; $('editor').inert = true; const sl = $('saveLbl'); if (sl) sl.textContent = 'Đang lưu…' }
     try {
       tasks = await saveTaskRows(t)
       const savedItem = tasks.find(x => x.id === t.id)
@@ -644,7 +644,7 @@ export function initTaskBoard({ lunarStarts, toast, onMountHabit, onRenderTab, o
       $(targetEl).textContent = e.message || 'Chưa lưu được. Kiểm tra lại thông tin.'
       if (editing) $('err').scrollIntoView({ block: 'nearest' })
     } finally {
-      if (editing) { $('editor').inert = false; $('save').textContent = 'Lưu việc' }
+      if (editing) { $('editor').inert = false; const sl = $('saveLbl'); if (sl) sl.textContent = 'Lưu việc' }
       busy = false; $('save').disabled = false; render()
     }
   }

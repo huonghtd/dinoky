@@ -1,4 +1,4 @@
-# Dino Thu k� � Bi?u tu?ng n?i g?n nh? tr�n m�n h�nh Windows
+﻿# Dino Thu k� � Bi?u tu?ng n?i g?n nh? tr�n m�n h�nh Windows
 # Thu?n WPF (kh�ng VBS, kh�ng bi�n d?ch m� Win32) d? th�n thi?n tuy?t d?i v?i tr�nh di?t virus.
 # - B?m v�o ch� Dino -> m? c?a s? Dino to�n m�n h�nh (d�ng d�ng b?n Chrome d� dang nh?p).
 # - Khi b?m X t?t c?a s? Dino -> ch� Dino n?i v?n lu�n ? d�, b?m l?i l� m? l?i ngay!
@@ -53,7 +53,7 @@ function Open-DinoApp {
     # Th? k�ch ho?t c?a s? Dino dang m? (n?u c�) b?ng WScript.Shell AppActivate
     try {
         $ws = New-Object -ComObject WScript.Shell
-        if ($ws.AppActivate("Dino - Thu k�")) {
+        if ($ws.AppActivate("Dinoky")) {
             return
         }
     } catch {}
@@ -97,7 +97,7 @@ $xaml = @"
         ResizeMode="NoResize"
         Width="78" Height="78"
         Cursor="Hand"
-        ToolTip="Dino Thu k� � B?m d? m? to�n m�n h�nh � K�o d? di chuy?n � Chu?t ph?i d? d�ng">
+        ToolTip="Dinoky - Bam de mo toan man hinh | Keo de di chuyen | Chuot phai de dong">
   <Grid Margin="8" Background="#01000000">
     <Image x:Name="DinoImg" Width="62" Height="62" Stretch="Uniform"
            RenderOptions.BitmapScalingMode="HighQuality">
@@ -152,10 +152,10 @@ $win.Add_MouseLeftButtonDown({
 
 # Menu chu?t ph?i don gi?n
 $menu = New-Object System.Windows.Forms.ContextMenuStrip
-$miOpen = $menu.Items.Add("M? Dino to�n m�n h�nh")
+$miOpen = $menu.Items.Add("Mo Dinoky toan man hinh")
 $miOpen.Add_Click({ Open-DinoApp })
 [void]$menu.Items.Add("-")
-$miExit = $menu.Items.Add("?n / Tho�t bi?u tu?ng n?i Dino")
+$miExit = $menu.Items.Add("An / Thoat bieu tuong noi Dinoky")
 $miExit.Add_Click({ $win.Close() })
 
 $win.Add_MouseRightButtonUp({
