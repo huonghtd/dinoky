@@ -11,7 +11,7 @@ import {
   initFirebaseSync, pushSnapshotToCloud, scheduleCloudPush,
   getFirebaseState, reconnectFamilySync, syncAllWithCloud
 } from '../../services/firebase-sync.js'
-import { setGoogleAccessToken, getGoogleTokenState, checkGoogleConnection } from '../../services/google-calendar.js'
+import { setGoogleAccessToken, getGoogleTokenState, checkGoogleConnection, trySilentRefreshGoogleToken } from '../../services/google-calendar.js'
 import {
   getNotifyPrefs, saveNotifyPrefs, requestNotifyPermission,
   sendDinoNotification, startNotificationWatcher
@@ -125,11 +125,21 @@ export function initAppShell({ reloadAll, renderAll, toast }) {
     if (!gCalBox || !gCalStatus) return
     const gs = getGoogleTokenState()
     gCalBox.className = gs.connected ? 'fbStatusBox' : 'fbStatusBox warn'
-    gCalStatus.textContent = gs.connected
-      ? `Google Calendar & Tasks: Đã kết nối (${gs.email || 'tài khoản Google'}).`
-      : 'Google Calendar & Tasks: Chưa kết nối.'
-    if (fbConnectGoogle) fbConnectGoogle.textContent = gs.connected ? '🔄 Kết nối lại Calendar & Tasks' : '📅 Kết nối Google Calendar & Tasks'
-    if (fbPullGoogle) fbPullGoogle.hidden = !gs.connected
+    if (gs.connected) {
+      gCalStatus.textContent = `Google Calendar & Tasks: Đã kết nối (${gs.email || 'tài khoản Google'}).`
+    } else if (gs.needsRefresh) {
+      gCalStatus.textContent = `Google Calendar & Tasks: Đã liên kết (${gs.email || 'Google'}) · Phiên đang chờ tự gia hạn.`
+    } else {
+      gCalStatus.textContent = 'Google Calendar & Tasks: Chưa kết nối.'
+    }
+    if (fbConnectGoogle) {
+      fbConnectGoogle.textContent = gs.connected
+        ? 'Kết nối lại Calendar & Tasks'
+        : gs.needsRefresh
+          ? 'Làm mới kết nối (1 chạm)'
+          : 'Kết nối Google Calendar & Tasks'
+    }
+    if (fbPullGoogle) fbPullGoogle.hidden = !(gs.connected || gs.linked)
   }
 
   async function runPullFromGoogle() {
@@ -164,7 +174,12 @@ export function initAppShell({ reloadAll, renderAll, toast }) {
   }
 
   const bootFirebase = () => initFirebaseSync({
-    onStateChange: paintFirebaseUi,
+    onStateChange: state => {
+      paintFirebaseUi(state)
+      if (state.connected && getGoogleTokenState().needsRefresh) {
+        trySilentRefreshGoogleToken(state.user?.email || '').then(ok => { if (ok) paintGoogleCalUi() })
+      }
+    },
     getLocalSnapshot: getSnapshot,
     onGoogleToken: async ({ accessToken, email }) => {
       if (!accessToken) return
@@ -195,6 +210,9 @@ export function initAppShell({ reloadAll, renderAll, toast }) {
       if (fbFamilyName) fbFamilyName.value = ''
       paintFirebaseUi(getFirebaseState())
       paintGoogleCalUi()
+      if (getGoogleTokenState().needsRefresh) {
+        trySilentRefreshGoogleToken(getFirebaseState().user?.email || '').then(ok => { if (ok) paintGoogleCalUi() })
+      }
       paintFamilyUi()
       fbDialog.showModal()
     }
@@ -263,13 +281,21 @@ export function initAppShell({ reloadAll, renderAll, toast }) {
       catch (e) { fbErr.textContent = e.message || 'Không đăng nhập được Google.' }
     }
     fbSignOut.onclick = async () => {
-      setGoogleAccessToken(null); await signOutFirebaseAuth(); paintGoogleCalUi(); toast('Đã đăng xuất.')
+      setGoogleAccessToken(null, '', 0, { disconnect: true }); await signOutFirebaseAuth(); paintGoogleCalUi(); toast('Đã đăng xuất.')
     }
     if (fbConnectGoogle) {
       fbConnectGoogle.onclick = async () => {
         fbErr.textContent = ''
         try {
-          const res = await connectGoogleCalendarAndTasks()
+          const gs = getGoogleTokenState()
+          const emailHint = gs.email || getFirebaseState().user?.email || ''
+          // Thử gia hạn ngầm trước nếu đã từng liên kết
+          if (gs.needsRefresh && await trySilentRefreshGoogleToken(emailHint)) {
+            paintGoogleCalUi()
+            await runPullFromGoogle()
+            return
+          }
+          const res = await connectGoogleCalendarAndTasks({ loginHint: emailHint, forceConsent: !gs.linked })
           if (res?.redirected) return
           setGoogleAccessToken(res.accessToken, res.email); paintGoogleCalUi()
           const check = await checkGoogleConnection()
@@ -297,7 +323,7 @@ export function initAppShell({ reloadAll, renderAll, toast }) {
       syncAllBtn.classList.add('isSpinning')
       try {
         const res = await syncAllWithCloud(getSnapshot())
-        if (getGoogleTokenState().connected) {
+        if (getGoogleTokenState().connected || getGoogleTokenState().linked) {
           try { await pullGoogleTasksAndCalendar() } catch {}
         }
         reloadAll()

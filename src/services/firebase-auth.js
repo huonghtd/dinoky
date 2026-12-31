@@ -17,13 +17,17 @@ export async function signInWithGoogle() {
   }
 }
 
-export async function connectGoogleCalendarAndTasks() {
+export async function connectGoogleCalendarAndTasks({ loginHint = '', forceConsent = false } = {}) {
   const rt = await ensureFirebaseRuntime()
   if (!rt) throw Error('Chưa có cấu hình Firebase.')
   const provider = new rt.auth.GoogleAuthProvider()
   provider.addScope('https://www.googleapis.com/auth/calendar.events')
   provider.addScope('https://www.googleapis.com/auth/tasks')
-  provider.setCustomParameters({ prompt: 'consent' })
+  const params = {}
+  if (forceConsent) params.prompt = 'consent'
+  else if (loginHint) { params.login_hint = loginHint; params.prompt = 'select_account' }
+  else params.prompt = 'consent'
+  provider.setCustomParameters(params)
   try {
     const result = await rt.auth.signInWithPopup(rt.fbAuth, provider)
     const cred = rt.auth.GoogleAuthProvider.credentialFromResult(result)

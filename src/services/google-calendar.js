@@ -1,34 +1,141 @@
 // Đồng bộ trực tiếp Google Calendar API v3 & Google Tasks API v1 từ trình duyệt
-// Sử dụng Google OAuth Access Token qua Firebase Auth (cho tối đa 100 người dùng ở chế độ Testing, không cần server trung gian).
+// Lưu phiên bền vững trong localStorage + tự động gia hạn ngầm qua Google Identity Services (GIS) khi token 1 giờ hết hạn.
+import { getSavedFirebaseConfig } from './firebase-app.js'
 
 const G_TOKEN_KEY = 'dino.google.token.v1'
+const G_SCOPES = 'https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/tasks'
 
 let googleToken = null
 let googleTokenExp = 0
 let googleEmail = ''
+let googleLinked = false
+let gisLoadPromise = null
+let silentRefreshPromise = null
 
-try {
-  const saved = JSON.parse(sessionStorage.getItem(G_TOKEN_KEY) || 'null')
-  if (saved && saved.token && saved.exp > Date.now() + 30000) {
-    googleToken = saved.token
-    googleTokenExp = saved.exp
-    googleEmail = saved.email || ''
+function loadSavedToken() {
+  try {
+    const raw = localStorage.getItem(G_TOKEN_KEY) || sessionStorage.getItem(G_TOKEN_KEY)
+    const saved = JSON.parse(raw || 'null')
+    if (saved) {
+      googleLinked = !!(saved.linked || saved.token)
+      googleEmail = saved.email || ''
+      if (saved.token && saved.exp > Date.now() + 30000) {
+        googleToken = saved.token
+        googleTokenExp = saved.exp
+      }
+      // Di trú từ sessionStorage cũ sang localStorage
+      if (!localStorage.getItem(G_TOKEN_KEY) && googleLinked) {
+        localStorage.setItem(G_TOKEN_KEY, JSON.stringify({ token: googleToken, exp: googleTokenExp, email: googleEmail, linked: true }))
+      }
+    }
+  } catch {}
+}
+loadSavedToken()
+
+export function setGoogleAccessToken(token, email = '', expiresInSec = 3500, { disconnect = false } = {}) {
+  if (disconnect) {
+    googleToken = null
+    googleTokenExp = 0
+    googleEmail = ''
+    googleLinked = false
+    try { localStorage.removeItem(G_TOKEN_KEY); sessionStorage.removeItem(G_TOKEN_KEY) } catch {}
+    return
   }
-} catch {}
-
-export function setGoogleAccessToken(token, email = '', expiresInSec = 3500) {
   googleToken = token || null
   googleTokenExp = token ? Date.now() + expiresInSec * 1000 : 0
-  googleEmail = email || ''
+  if (email) googleEmail = email
+  if (token) googleLinked = true
   try {
-    if (token) sessionStorage.setItem(G_TOKEN_KEY, JSON.stringify({ token, exp: googleTokenExp, email: googleEmail }))
-    else sessionStorage.removeItem(G_TOKEN_KEY)
+    if (googleLinked) {
+      localStorage.setItem(G_TOKEN_KEY, JSON.stringify({
+        token: googleToken,
+        exp: googleTokenExp,
+        email: googleEmail,
+        linked: true
+      }))
+    } else {
+      localStorage.removeItem(G_TOKEN_KEY)
+    }
+    sessionStorage.removeItem(G_TOKEN_KEY)
   } catch {}
 }
 
 export function getGoogleTokenState() {
   const valid = !!googleToken && Date.now() < googleTokenExp
-  return { connected: valid, email: valid ? googleEmail : '' }
+  return {
+    connected: valid,
+    linked: googleLinked,
+    needsRefresh: googleLinked && !valid,
+    email: googleEmail || ''
+  }
+}
+
+function loadGisScript() {
+  if (window.google?.accounts?.oauth2) return Promise.resolve(true)
+  if (!gisLoadPromise) {
+    gisLoadPromise = new Promise(resolve => {
+      const s = document.createElement('script')
+      s.src = 'https://accounts.google.com/gsi/client'
+      s.async = true
+      s.defer = true
+      s.onload = () => resolve(!!window.google?.accounts?.oauth2)
+      s.onerror = () => { gisLoadPromise = null; resolve(false) }
+      document.head.appendChild(s)
+    })
+  }
+  return gisLoadPromise
+}
+
+export async function trySilentRefreshGoogleToken(fallbackEmail = '') {
+  if (!googleLinked) return false
+  if (googleToken && Date.now() < googleTokenExp - 60000) return true
+  const clientId = getSavedFirebaseConfig()?.googleOAuthClientId
+  if (!clientId) return false
+  if (silentRefreshPromise) return silentRefreshPromise
+
+  silentRefreshPromise = (async () => {
+    try {
+      const ready = await loadGisScript()
+      if (!ready) return false
+      const hint = googleEmail || fallbackEmail || ''
+      return await new Promise(resolve => {
+        let settled = false
+        const done = ok => { if (!settled) { settled = true; clearTimeout(timer); resolve(ok) } }
+        const timer = setTimeout(() => done(false), 6000)
+        try {
+          const client = window.google.accounts.oauth2.initTokenClient({
+            client_id: clientId,
+            scope: G_SCOPES,
+            hint,
+            prompt: '',
+            callback: resp => {
+              if (resp?.access_token) {
+                setGoogleAccessToken(resp.access_token, hint, Number(resp.expires_in) || 3500)
+                done(true)
+              } else {
+                done(false)
+              }
+            },
+            error_callback: () => done(false)
+          })
+          client.requestAccessToken({ prompt: '' })
+        } catch {
+          done(false)
+        }
+      })
+    } catch {
+      return false
+    } finally {
+      silentRefreshPromise = null
+    }
+  })()
+  return silentRefreshPromise
+}
+
+async function ensureValidGoogleToken() {
+  if (googleToken && Date.now() < googleTokenExp - 30000) return true
+  if (googleLinked) return await trySilentRefreshGoogleToken()
+  return false
 }
 
 function isYearlyTask(t) {
@@ -44,9 +151,12 @@ function buildMemoText(t) {
   return parts.join('\n\n')
 }
 
-async function gFetch(url, opts = {}) {
+async function gFetch(url, opts = {}, retried = false) {
   if (!googleToken || Date.now() >= googleTokenExp) {
-    throw Error('Phiên Google Calendar/Tasks đã hết hạn. Bấm "Kết nối Google Calendar & Tasks" để nối lại.')
+    const ok = await ensureValidGoogleToken()
+    if (!ok) {
+      throw Error('Phiên Google Calendar/Tasks cần gia hạn. Bấm "Làm mới kết nối" để nối lại 1 chạm.')
+    }
   }
   const res = await fetch(url, {
     ...opts,
@@ -56,15 +166,18 @@ async function gFetch(url, opts = {}) {
       ...(opts.headers || {})
     }
   })
-  if (res.status === 401) {
+  if (res.status === 401 && !retried) {
     setGoogleAccessToken(null)
-    throw Error('Phiên Google đã hết hạn. Hãy bấm Kết nối lại.')
+    if (await trySilentRefreshGoogleToken()) {
+      return gFetch(url, opts, true)
+    }
+    throw Error('Phiên Google đã hết hạn. Hãy bấm "Làm mới kết nối" để tiếp tục.')
   }
   return res
 }
 
 export async function checkGoogleConnection() {
-  if (!getGoogleTokenState().connected) return { ready: false, configured: false }
+  if (!(await ensureValidGoogleToken())) return { ready: false, configured: googleLinked }
   try {
     const [calRes, taskRes] = await Promise.all([
       gFetch('https://www.googleapis.com/calendar/v3/calendars/primary?fields=id,summary'),
@@ -88,7 +201,7 @@ export async function checkGoogleConnection() {
 }
 
 export async function syncTaskToGoogle(task) {
-  if (!getGoogleTokenState().connected) return null
+  if (!(await ensureValidGoogleToken())) return null
   const meta = { ...(task.meta || {}) }
   const yearly = isYearlyTask(task)
   const isCalendar = !!(task.time || yearly)
@@ -255,7 +368,7 @@ function parseGoogleNoteMetadata(rawText) {
 }
 
 export async function pullFromGoogle(existingTasks = []) {
-  if (!getGoogleTokenState().connected) {
+  if (!(await ensureValidGoogleToken())) {
     throw Error('Chưa kết nối Google Calendar & Tasks.')
   }
 

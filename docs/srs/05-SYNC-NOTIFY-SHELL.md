@@ -12,9 +12,11 @@
   - Khởi tạo Firestore với `initializeFirestore(app, { experimentalForceLongPolling: true })` để không bị treo kết nối WebChannel trên máy cài Bitdefender/firewall.
   - Nút `🔄` đồng bộ thủ công chạy `getDoc` song song (`Promise.all`) với giới hạn timeout 12 giây, không bao giờ treo nút.
   - Gắn `visibilitychange` flush: tự đẩy thay đổi còn chờ ngay khi người dùng chuyển app hoặc khóa màn hình điện thoại.
-- **`BR-SYNC-03 [CRITICAL RULE]` — Xác thực OAuth ổn định:**
+- **`BR-SYNC-03 [CRITICAL RULE]` — Xác thực OAuth ổn định & Tự gia hạn Google Calendar/Tasks:**
   - Giữ `authDomain` chuẩn `*.firebaseapp.com` trong `DEFAULT_FIREBASE_CONFIG` để tránh lỗi `400 redirect_uri_mismatch`.
   - Dùng `signInWithPopup` trước, tự fallback sang `signInWithRedirect` khi popup bị chặn (`auth/popup-blocked`) và xử lý `getRedirectResult` lúc khởi động.
+  - Phiên Google Calendar & Tasks (`dino.google.token.v1`) bắt buộc lưu trong `localStorage` (kèm cờ `linked: true` + `email`), **không** dùng `sessionStorage` để tránh mất kết nối mỗi khi đóng/mở lại cửa sổ Chrome App hoặc Dino Bubble.
+  - Khi Access Token 1 giờ hết hạn hoặc gặp `401`, `google-calendar.js` tự động gọi gia hạn ngầm qua Google Identity Services (`prompt: ''` + `hint: email`, chống gọi trùng single-flight). Chỉ khi trình duyệt chặn gia hạn ngầm mới giữ trạng thái `linked: true` và hiện nút làm mới 1 chạm (`login_hint` không bắt cấp lại quyền `consent`).
 - **`BR-UI-01` — Giao diện tối giản, không giựt màn hình & Dark Mode:**
   - `html { overflow-y: scroll; scrollbar-gutter: stable }` để chuyển tab không bị dịch ngang.
   - Mọi tab khi bấm đều giữ thanh tiêu đề cố định trên cùng (`window.scrollTo(0, 0)`), không tự cuộn mất header.
