@@ -44,57 +44,101 @@ Lời chào: "Chào [TÊN CỦA BẠN]!".
 
 ---
 
-## PHẦN B — PROMPT DÙNG KÈM MÃ NGUỒN DINOKY v2.4 (NHANH NHẤT — TẢI TỪ `github.com/huonghtd/dinoky`)
+## PHẦN B — PROMPT GIAO VIỆC TRỌN GÓI CHO AI AGENT (NHANH NHẤT — AI TỰ KẾT NỐI FIREBASE, DEPLOY & GITHUB)
+*Triết lý AI Agent: Việc gì chạy được qua Terminal/CLI/API hoặc trình duyệt tự động thì AI tự làm hết. Học viên CHỈ cần bấm đăng nhập Google/GitHub hoặc xác nhận 1–2 nút bảo mật mà AI không thể tự bấm thay.*
 
-### 1. Dùng trên **Antigravity** *(Khuyên dùng để host miễn phí Firebase Hosting + cài App Windows/iPhone)*
-*Tải/clone kho `https://github.com/huonghtd/dinoky` và mở trong Antigravity rồi dán:*
+### 1. Prompt giao AI Agent tự tạo Firebase, tự gắn cấu hình, deploy web & cài App Windows *(Antigravity · Claude Code · Codex)*
+*Mở Antigravity / Claude Code / Codex tại thư mục trống (hoặc thư mục vừa tải từ `https://github.com/huonghtd/dinoky`) rồi dán:*
 
 ```text
-Đây là bộ mã nguồn mẫu "Dinoky" (v2.4, kiến trúc 3 tầng SRP, Đa sổ thu chi, icon SVG màu, Chế độ Sáng/Tối chuẩn WCAG). Hãy đọc `skills/dino-engineering-standards/SKILL.md` và tuân thủ mọi quy tắc trong đó, sau đó giúp tôi cá nhân hóa và đưa lên mạng chạy thật:
-1. Đổi tên ứng dụng thành "Dinoky - [TÊN CỦA BẠN]" (hoặc giữ "Dinoky") và lời chào thành "Chào [TÊN CỦA BẠN]!".
-2. Gắn cấu hình firebaseConfig của tôi (bên dưới) vào `DEFAULT_FIREBASE_CONFIG` trong `src/services/firebase-app.js` (giữ nguyên `authDomain` dạng `*.firebaseapp.com`).
-3. Cập nhật `.firebaserc` sang Project ID Firebase của tôi: `[PROJECT_ID_CUA_BAN]`.
-4. Kiểm tra build (`npm run build`) xác nhận các chunk lazy-load tách sạch lỗi, rồi deploy lên Firebase Hosting (`firebase deploy --only hosting`).
-5. Cập nhật đường link trong `desktop-float/dino-bubble.ps1` sang đúng link `.web.app` của tôi để chạy biểu tượng Dinoky nổi trên Windows.
+Hãy đóng vai Senior AI Engineer và tự động thực hiện trọn gói việc xây dựng, kết nối Firebase và đưa ứng dụng trợ lý cá nhân "Dinoky" (v2.4) lên mạng cho tôi.
+Nguyên tắc làm việc: Việc gì bạn chạy được qua Terminal, CLI, API hoặc trình duyệt tự động thì bạn TỰ LÀM HẾT; chỉ tạm dừng khi cần tôi tự bấm đăng nhập tài khoản Google hoặc xác nhận thao tác bảo mật trên Console (và khi dừng, hãy đưa đúng 1 đường link trực tiếp + hướng dẫn đúng 1–2 cú click rồi làm tiếp ngay khi tôi báo xong).
 
-firebaseConfig của tôi:
-[DÁN KHỐI firebaseConfig TỪ FIREBASE CONSOLE VÀO ĐÂY]
+Thông tin cá nhân hóa của tôi:
+- Tên ứng dụng: "Dinoky - [TÊN CỦA BẠN]" (hoặc giữ "Dinoky")
+- Lời chào: "Chào [TÊN CỦA BẠN]!"
+- Tên dự án Firebase mong muốn (không dấu): "[VD: dinoky-ten-cua-ban]"
+
+Các bước bạn tự động thực hiện lần lượt:
+1. Nếu thư mục hiện tại chưa có mã nguồn, tự tải kho mẫu sạch từ `https://github.com/huonghtd/dinoky`. Đọc kỹ `skills/dino-engineering-standards/SKILL.md` và tuân thủ 100% quy tắc kiến trúc 3 tầng SRP, toàn bộ icon giao diện bắt buộc vẽ bằng hình vẽ SVG có màu (Duotone SVG tại `src/shared/ui-icons.js` và `src/shared/member-icons.js`), tuyệt đối KHÔNG dùng emoji Unicode hay ảnh PNG/bitmap làm icon.
+2. Cập nhật tên ứng dụng, lời chào trong `index.html` và `public/manifest.webmanifest`.
+3. Tự kiểm tra và cài `firebase-tools` nếu máy tôi chưa có, chạy `firebase login` (dừng 1 nhịp để tôi đăng nhập Google trên trình duyệt).
+4. Tự động dùng Firebase CLI / API để:
+   - Tạo mới dự án Firebase (hoặc chọn đúng dự án có sẵn của tôi) và gắn vào `.firebaserc`.
+   - Tạo Web App (`firebase apps:create WEB`), tự lấy `firebaseConfig` (`firebase apps:sdkconfig WEB`) và TỰ ĐIỀN thẳng vào `DEFAULT_FIREBASE_CONFIG` trong `src/services/firebase-app.js` (giữ nguyên `authDomain` dạng `*.firebaseapp.com`).
+   - Tự đẩy quy tắc bảo mật Firestore (`users/{uid}` riêng tư và `shared_finance/{familyId}` cho sổ chung gia đình) bằng `firebase deploy --only firestore:rules`.
+   - Tự kiểm tra & thêm tên miền `.web.app` (và `.firebaseapp.com`) vào Firebase Authentication -> Authorized Domains để không bị lỗi `auth/unauthorized-domain`.
+   - Chỉ khi nào Firebase bắt buộc thao tác bằng tay trên Console (như bật Google Sign-in lần đầu hoặc tạo Firestore Database chọn khu vực `asia-southeast1`), hãy mở đúng trang Console đó cho tôi bấm 1 nút rồi tiếp tục.
+5. Tự chạy `npm install`, `npm run build` (xác nhận tách chunk lazy-load sạch lỗi) và `firebase deploy --only hosting` để đưa lên mạng miễn phí ($0).
+6. Nếu tôi dùng Windows, tự cập nhật link `.web.app` thật vào `desktop-float/dino-bubble.ps1` và tạo shortcut `Dino Bubble` (gắn icon `dino.ico`) vào `shell:startup` giúp tôi.
+7. Cuối cùng, mở kiểm tra thực tế link `.web.app` đã chạy mượt và báo lại cho tôi đường link sử dụng trên máy tính & điện thoại.
 ```
 
 ---
 
-### 2. Dùng trên **OpenAI Codex / ChatGPT Site** (`*.chatgpt.site`)
+### 2. Prompt giao AI Agent tự bật Google Calendar, Google Tasks & AI Quét hóa đơn miễn phí (\$0)
+*Dán ngay sau khi Prompt 1 chạy xong để AI tự cấu hình đồng bộ lịch và máy quét hóa đơn AI:*
+
+```text
+Hãy tiếp tục tự động kích hoạt 2 tính năng nâng cao cho dự án Dinoky của tôi (Project ID: `[PROJECT_ID_CUA_BAN]`):
+
+1. Đồng bộ 2 chiều Google Calendar & Google Tasks:
+   - Dùng `gcloud` CLI (nếu máy tôi đã cài) hoặc tự mở đúng trang Google Cloud Console của dự án để bật `Google Calendar API` và `Google Tasks API`.
+   - Kiểm tra cấu hình OAuth Consent Screen (Audience: External, thêm email của tôi vào Test users hoặc Publish chế độ dưới 100 người dùng).
+2. AI Quét nhiều ảnh hóa đơn miễn phí ($0) qua Firebase AI Logic:
+   - Mở đúng trang Firebase Console -> Build -> AI Logic của dự án, hướng dẫn tôi bấm đúng 1 bước bật **Gemini Developer API** (gói Spark $0, tuyệt đối KHÔNG chọn Vertex AI).
+   - Kiểm tra mục **App Check -> APIs -> Firebase AI Logic**: đảm bảo đang ở chế độ **Monitoring (Unenforced)** để không gặp lỗi `[401] Firebase App Check token is invalid`.
+   - Tự kiểm tra `src/services/receipt-ai.js` dùng đúng `firebase-ai.js` v11.10.0, `GoogleAIBackend`, model `gemini-3.5-flash-lite` (KHÔNG truyền `thinkingConfig`), chống trùng 2 lớp và tự học quy tắc phân loại.
+3. Sau khi kích hoạt xong, tự kiểm tra lại bằng 1 ảnh hóa đơn (nếu tôi gửi kèm) và deploy lại bản mới nhất nếu có sửa code. Việc nào làm tự động được thì bạn tự làm; việc nào Google bắt buộc người dùng bấm xác nhận thì dừng đúng chỗ đó và đưa link trực tiếp cho tôi.
+```
+
+---
+
+### 3. Prompt giao AI Agent tự làm sạch mã nguồn & đẩy lên GitHub để chia sẻ
+*Dùng khi bạn muốn chia sẻ sản phẩm của mình lên GitHub mà không lộ khóa cá nhân:*
+
+```text
+Hãy giúp tôi đóng gói sạch và đưa dự án Dinoky của tôi lên GitHub công khai (Public) để chia sẻ cho bạn bè/học viên tải về hoặc Fork:
+1. Tạo bản sao sạch (tuyệt đối KHÔNG sửa đè bản đang chạy của tôi): đặt `DEFAULT_FIREBASE_CONFIG = null`, xóa sạch email cá nhân, Project ID riêng, link riêng; đảm bảo có `.gitignore` loại trừ `node_modules/`, `dist/`, `dist-web/`, `.firebase/`, `.env`.
+2. Tự viết file `README.md` gọn đẹp mô tả tính năng, ảnh minh họa và 3 bước cài đặt nhanh; giữ nguyên `docs/` và `skills/dino-engineering-standards/SKILL.md`.
+3. Tự kiểm tra bảo mật bằng lệnh tìm kiếm xác nhận 0 dòng lộ email cá nhân hay `apiKey` thật.
+4. Dùng `gh` CLI (nếu chưa đăng nhập đúng tài khoản GitHub của tôi thì chạy `gh auth login --web` và dừng 1 nhịp để tôi nhập mã xác nhận trên trình duyệt), tự tạo kho Public tên `[TEN-KHO-GITHUB]`, commit và push toàn bộ bản sạch lên nhánh `main`, rồi gửi tôi đường link GitHub hoàn chỉnh.
+```
+
+---
+
+### 4. Dùng trên **OpenAI Codex / ChatGPT Site** (`*.chatgpt.site`)
 *Mở thư mục mã nguồn Dinoky trong Codex rồi dán:*
 
 ```text
 Hãy đọc `skills/dino-engineering-standards/SKILL.md` và giữ nguyên kiến trúc 3 tầng SRP, toàn bộ icon hình vẽ SVG có màu (Duotone SVG — không đổi sang emoji hay ảnh bitmap), lịch âm Việt Nam, thói quen, bài đăng, thu chi đa sổ, quét hóa đơn AI và đồng bộ Firebase/Google Calendar trong bộ mã nguồn Dinoky v2.4 này.
 
-Thực hiện các chỉnh sửa sau cho tôi:
+Thực hiện trọn gói các bước sau cho tôi (việc nào chạy được qua CLI/Terminal thì bạn tự làm, chỉ dừng khi cần tôi đăng nhập):
 1. Đổi tên ứng dụng và tiêu đề trang thành: "Dinoky - [TÊN CỦA BẠN]".
-2. Nếu tôi dán `firebaseConfig` bên dưới, gắn vào `DEFAULT_FIREBASE_CONFIG` trong `src/services/firebase-app.js`.
+2. Tự dùng `firebase-tools` lấy `firebaseConfig` từ dự án Firebase của tôi (hoặc dùng cấu hình tôi dán bên dưới) để gắn vào `DEFAULT_FIREBASE_CONFIG` trong `src/services/firebase-app.js` và đẩy `firestore.rules`.
 3. Kiểm tra `npm run build` sạch lỗi, đảm bảo các đường dẫn tài nguyên tương đối để chạy mượt trên Codex Site (`*.chatgpt.site`).
-4. Sau khi publish lên `*.chatgpt.site`, nhắc tôi thêm đúng tên miền đó vào Firebase Console -> Authentication -> Settings -> Authorized domains.
+4. Sau khi publish lên `*.chatgpt.site`, tự thêm (hoặc mở đúng link để tôi thêm) tên miền đó vào Firebase Console -> Authentication -> Settings -> Authorized domains.
 ```
 
 ---
 
-### 3. Dùng trên **Claude Code** hoặc **Claude Artifact** (`claude.ai`)
-*Lưu ý: Dùng **Claude Code** trên thư mục mã nguồn Dinoky để giữ nguyên kiến trúc Vite đa file + deploy Firebase Hosting. Nếu dùng **Claude Artifact** để xem nhanh, nhớ rằng sandbox chặn popup OAuth nên chỉ dùng thử giao diện & lưu cục bộ.*
+### 5. Dùng trên **Claude Code** hoặc **Claude Artifact** (`claude.ai`)
+*Lưu ý: Dùng **Claude Code** trên thư mục mã nguồn Dinoky để Claude tự chạy CLI kết nối Firebase & deploy Hosting. Nếu dùng **Claude Artifact** để xem nhanh, nhớ rằng sandbox chặn popup OAuth nên chỉ dùng thử giao diện & lưu cục bộ.*
 
 **Prompt cho Claude Code:**
 ```text
 Hãy đọc `skills/dino-engineering-standards/SKILL.md` và `docs/srs/` trước khi chỉnh sửa.
-Tùy biến giúp tôi bộ Dinoky v2.4 này (giữ nguyên toàn bộ icon vẽ bằng SVG có màu, không dùng emoji/ảnh PNG cho icon):
+Tùy biến và triển khai trọn gói giúp tôi bộ Dinoky v2.4 này (giữ nguyên toàn bộ icon vẽ bằng SVG có màu, không dùng emoji/ảnh PNG cho icon):
 - Tên ứng dụng: "Dinoky - [TÊN CỦA BẠN]"
 - Danh sách kênh bài đăng mặc định (trong `src/shared/storage.js`): [VD: Facebook cá nhân, TikTok, YouTube]
 - Danh sách quỹ chi tiêu mặc định (trong `src/features/finance/finance-domain.js`): [VD: Tiết kiệm, Thiết yếu, Nâng cao]
-- Gắn `firebaseConfig` của tôi vào `DEFAULT_FIREBASE_CONFIG` trong `src/services/firebase-app.js`.
-Sau khi sửa, chạy `npm run build` kiểm tra sạch lỗi và cập nhật mục tương ứng trong `docs/srs/`.
+- Tự chạy `firebase-tools` (chỉ dừng để tôi đăng nhập Google) để tạo/chọn dự án Firebase, tự lấy `firebaseConfig` điền vào `src/services/firebase-app.js`, đẩy `firestore.rules`, chạy `npm run build` kiểm tra sạch lỗi và deploy lên Firebase Hosting.
+Sau khi sửa, cập nhật mục tương ứng trong `docs/srs/`.
 ```
 
 ---
 
-### 4. Dùng trên **Google AI Studio Build** (`https://aistudio.google.com/apps`)
+### 6. Dùng trên **Google AI Studio Build** (`https://aistudio.google.com/apps`)
 *Import kho `https://github.com/huonghtd/dinoky` rồi dán:*
 
 ```text
@@ -102,7 +146,7 @@ Keep the existing modular 3-layer SRP architecture (`src/shared/`, `src/services
 Only update:
 - App title & header in `index.html` & `public/manifest.webmanifest`: "Dinoky - [TÊN CỦA BẠN]"
 - Greeting in `index.html`: "Chào [TÊN CỦA BẠN]!"
-- Set `DEFAULT_FIREBASE_CONFIG` in `src/services/firebase-app.js` to my config below (if provided).
+- Set `DEFAULT_FIREBASE_CONFIG` in `src/services/firebase-app.js` to my config below (if provided), and guide me with exact 1-click links only for steps that require my manual Google sign-in in Firebase Console.
 ```
 
 ---
